@@ -244,6 +244,15 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                     })}
                   </div>
                 )}
+
+                {/* Micro-CTA */}
+                <Link
+                  href="/#contact"
+                  className="group flex items-center justify-between gap-3 rounded-2xl bg-blue-600 p-4 font-['Sora'] text-sm font-semibold text-white shadow-[0_12px_30px_-14px_rgba(59,130,246,0.7)] transition-colors hover:bg-blue-500"
+                >
+                  <span>{locale === "en" ? "Discuss a similar project" : "Discuter d'un projet similaire"}</span>
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                </Link>
               </motion.aside>
             </div>
           </div>
@@ -492,8 +501,8 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
               </p>
               <p className="mt-3 max-w-sm font-['Sora'] text-2xl font-bold text-fg sm:text-3xl">
                 {locale === "en"
-                  ? "Have a project? Let's talk."
-                  : "Vous avez un projet ? Parlons-en."}
+                  ? `A project like ${project.name}? Let's talk.`
+                  : `Un projet comme ${project.name} ? Parlons-en.`}
               </p>
               <Link
                 href="/#contact"

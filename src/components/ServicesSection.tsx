@@ -215,6 +215,44 @@ const services: Service[] = [
   },
 ];
 
+const ENGAGEMENTS: {
+  title: { fr: string; en: string };
+  description: { fr: string; en: string };
+  bestFor: { fr: string; en: string };
+}[] = [
+  {
+    title: { fr: "Projet au forfait", en: "Fixed-price project" },
+    description: {
+      fr: "Le périmètre, le prix et le délai sont fixés avant de commencer. Vous payez par étapes, à chaque livrable validé.",
+      en: "Scope, price and timeline are agreed before we start. You pay in milestones, as each deliverable is approved.",
+    },
+    bestFor: { fr: "une app complète, un MVP, une refonte", en: "a full app, an MVP, a redesign" },
+  },
+  {
+    title: { fr: "Renfort à l'heure", en: "Hourly support" },
+    description: {
+      fr: "Je rejoins votre équipe pour avancer sur vos tâches Flutter, Laravel ou Vue 3, à l'heure ou par sprint.",
+      en: "I join your team to move your Flutter, Laravel or Vue 3 tasks forward, by the hour or by sprint.",
+    },
+    bestFor: { fr: "une équipe existante, un backlog à accélérer", en: "an existing team, a backlog to speed up" },
+  },
+  {
+    title: { fr: "Maintenance & évolution", en: "Maintenance & growth" },
+    description: {
+      fr: "Après la mise en ligne : corrections, mises à jour et nouvelles fonctionnalités, chaque mois.",
+      en: "After launch: fixes, updates and new features, every month.",
+    },
+    bestFor: { fr: "une app déjà en ligne", en: "an app that is already live" },
+  },
+];
+
+const WORKING_FACTS: { fr: string; en: string }[] = [
+  { fr: "Basé à Cotonou · UTC+1", en: "Based in Cotonou · UTC+1" },
+  { fr: "Disponible pour l'Afrique, l'Europe et l'Amérique", en: "Available for Africa, Europe and the Americas" },
+  { fr: "Points d'avancement réguliers", en: "Regular progress updates" },
+  { fr: "Français & anglais", en: "French & English" },
+];
+
 const ArrowIcon = () => (
   <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
     <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -341,6 +379,43 @@ export default function ServicesSection() {
             </FadeInView>
           ))}
         </div>
+
+        {/* Comment travailler avec moi */}
+        <FadeInView>
+          <div className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-accent-hi">
+                  {isEnglish ? "Ways to work together" : "Comment travailler avec moi"}
+                </p>
+                <h3 className="mt-3 font-['Sora'] text-2xl font-bold leading-tight tracking-tight text-fg">
+                  {isEnglish ? "Three simple ways, depending on your need." : "Trois formules simples, selon votre besoin."}
+                </h3>
+              </div>
+            </div>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {ENGAGEMENTS.map((item, i) => (
+                <div key={item.title.en} className="flex flex-col rounded-2xl border border-line bg-surface-2/40 p-5">
+                  <span className="font-['JetBrains_Mono'] text-[11px] tracking-widest text-subtle">0{i + 1}</span>
+                  <p className="mt-2 font-['Sora'] text-lg font-bold text-fg">{item.title[locale]}</p>
+                  <p className="mt-2 flex-1 font-['Manrope'] text-sm leading-6 text-muted">{item.description[locale]}</p>
+                  <p className="mt-4 border-t border-line pt-3 font-['Manrope'] text-xs text-fg-soft">
+                    <span className="font-semibold text-accent-hi">{isEnglish ? "Best for: " : "Idéal pour : "}</span>
+                    {item.bestFor[locale]}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider text-muted">
+              {WORKING_FACTS.map((fact) => (
+                <li key={fact.en} className="inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  {fact[locale]}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeInView>
 
         <FadeInView>
           <div className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">

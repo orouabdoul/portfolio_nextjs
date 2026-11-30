@@ -6,6 +6,7 @@ import { type ReactNode, useMemo, useState } from "react";
 // useMemo kept for filtered list
 import { useLanguage } from "@/components/LanguageProvider";
 import PortfolioScreen from "@/components/visuals/PortfolioScreen";
+import SectorsStrip from "@/components/SectorsStrip";
 import { projects } from "@/data/projects";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -291,6 +292,9 @@ export default function ProjectsSection() {
           )}
         </AnimatePresence>
 
+        {/* Secteurs couverts */}
+        <SectorsStrip />
+
         {/* CTA card */}
         <FadeInView delay={0.2}>
           <article className="relative overflow-hidden rounded-3xl border border-blue-500/30 bg-gradient-to-br from-blue-600/15 via-blue-500/8 to-indigo-600/10 p-5 sm:p-7 lg:p-9">
@@ -304,8 +308,8 @@ export default function ProjectsSection() {
               </h3>
               <p className="max-w-xl font-['Manrope'] text-base leading-7 text-fg-soft">
                 {locale === "en"
-                  ? "You have an idea or a need to structure. Let's talk and see how to turn it into a usable product."
-                  : "Vous avez une idée ou un besoin à structurer. Parlons-en et voyons comment le transformer en produit utilisable."}
+                  ? "A project similar to one of these, or an industry not listed yet? Let's talk and see how to turn it into a usable product."
+                  : "Un projet proche de l'un de ceux-ci, ou un secteur qui n'y figure pas encore ? Parlons-en et voyons comment le transformer en produit utilisable."}
               </p>
               <a
                 href="#contact"

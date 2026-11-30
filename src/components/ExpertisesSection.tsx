@@ -247,6 +247,22 @@ export default function ExpertisesSection() {
           </FadeInView>
 
         </div>
+
+        {/* Micro-CTA */}
+        <FadeInView>
+          <div className="flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-['Sora'] text-lg font-semibold text-fg">
+              {locale === "en" ? "Need one of these skills — or both?" : "Besoin de l'une de ces expertises — ou des deux ?"}
+            </p>
+            <a
+              href="#contact"
+              className="group inline-flex w-fit min-h-11 items-center gap-2.5 rounded-full border border-accent/40 px-5 font-['Sora'] text-sm font-semibold text-accent-hi transition-colors duration-200 hover:bg-accent/10"
+            >
+              {locale === "en" ? "Discuss your project" : "Discuter de votre projet"}
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+            </a>
+          </div>
+        </FadeInView>
       </div>
     </section>
   );

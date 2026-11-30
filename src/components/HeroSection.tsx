@@ -138,12 +138,13 @@ export default function HeroSection() {
 
           <motion.div {...fadeUp(0.44)} className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href={isEnglish ? "/cv-en.pdf" : "/cv-fr.pdf"}
-              download
-              className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-5 py-2.5 font-['Sora'] text-sm font-medium text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-blue-500"
+              href="#realisations"
+              className="group inline-flex items-center gap-2 rounded-md bg-blue-600 px-5 py-2.5 font-['Sora'] text-sm font-medium text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-blue-500"
             >
-              <DownloadIcon />
-              {isEnglish ? "Download my CV" : "Télécharger mon CV"}
+              {isEnglish ? "See my work" : "Voir mes réalisations"}
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform duration-200 group-hover:translate-y-0.5">
+                <path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
             <a
               href="#contact"
@@ -172,6 +173,14 @@ export default function HeroSection() {
             {...fadeUp(0.52)}
             className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-['JetBrains_Mono'] text-xs text-muted"
           >
+            <a
+              href={isEnglish ? "/cv-en.pdf" : "/cv-fr.pdf"}
+              download
+              className="inline-flex items-center gap-1.5 font-semibold text-accent-hi underline-offset-4 transition-colors hover:underline"
+            >
+              <DownloadIcon />
+              {isEnglish ? "Download my CV" : "Télécharger mon CV"}
+            </a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-hi">
               <span className="text-accent-hi"><PhoneIcon /></span>
               {PHONE_DISPLAY}
