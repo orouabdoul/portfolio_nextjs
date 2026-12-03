@@ -98,7 +98,14 @@ export type PortfolioScreenName =
   | "salesium-5"
   | "salesium-6"
   | "salesium-7"
-  | "salesium-8";
+  | "salesium-8"
+  | "maison-lagune-1"
+  | "maison-lagune-2"
+  | "maison-lagune-3"
+  | "lagune-habitat-1"
+  | "lagune-habitat-2"
+  | "lagune-habitat-3"
+  | "minizon-api";
 
 const screens: Record<
   PortfolioScreenName,
@@ -171,6 +178,34 @@ const screens: Record<
   "devlink-africa-developpeurs": {
     src: "/screens/content/devlink-africa-developpeurs.png",
     background: "bg-[#0f172a]",
+  },
+  "maison-lagune-1": {
+    src: "/screens/content/maison-lagune-1.jpg",
+    background: "bg-[#151515]",
+  },
+  "maison-lagune-2": {
+    src: "/screens/content/maison-lagune-2.jpg",
+    background: "bg-[#f6f1e8]",
+  },
+  "maison-lagune-3": {
+    src: "/screens/content/maison-lagune-3.jpg",
+    background: "bg-[#151515]",
+  },
+  "lagune-habitat-1": {
+    src: "/screens/content/lagune-habitat-1.jpg",
+    background: "bg-[#0e4f4c]",
+  },
+  "lagune-habitat-2": {
+    src: "/screens/content/lagune-habitat-2.jpg",
+    background: "bg-[#f6f1e8]",
+  },
+  "lagune-habitat-3": {
+    src: "/screens/content/lagune-habitat-3.jpg",
+    background: "bg-[#f6f1e8]",
+  },
+  "minizon-api": {
+    src: "/screens/content/minizon-api.jpg",
+    background: "bg-white",
   },
   "dorofaba-connexion": {
     src: "/screens/content/dorofaba-connexion.png",

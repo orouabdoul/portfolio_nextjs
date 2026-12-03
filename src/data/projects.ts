@@ -37,6 +37,13 @@ export interface Project {
   }[];
   /** Architecture technique — affichée sur la page détail */
   architecture?: ArchitectureItem[];
+  /** Capture affichée sous l'architecture (ex. documentation d'API) */
+  architectureVisual?: {
+    name: PortfolioScreenName;
+    label: { fr: string; en: string };
+    chromeLabel?: string;
+    stats?: { value: string; label: { fr: string; en: string } }[];
+  };
 }
 
 export interface ArchitectureItem {
@@ -81,6 +88,14 @@ const REST_API_LAYER: ArchitectureItem = {
   detail: {
     fr: "Les appels à l'API REST sont isolés de l'interface : plus facile à tester, à déboguer et à faire évoluer.",
     en: "REST API calls are kept apart from the UI: easier to test, debug and evolve.",
+  },
+};
+
+const MINIZON_API_DOC: ArchitectureItem = {
+  title: { fr: "API documentée (OpenAPI 3.0)", en: "Documented API (OpenAPI 3.0)" },
+  detail: {
+    fr: "Une API REST Laravel documentée avec Swagger : 249 routes réparties en 54 modules (administration, conducteurs, passagers, paiements, vérification d'identité, litiges, virements, suivi en temps réel). L'app mobile et le back-office s'appuient sur le même contrat.",
+    en: "A Laravel REST API documented with Swagger: 249 routes across 54 modules (administration, drivers, passengers, payments, identity verification, disputes, payouts, real-time tracking). The mobile app and the back-office rely on the same contract.",
   },
 };
 
@@ -572,7 +587,17 @@ export const projects: Project[] = [
       en: "A Flutter app (Android & iOS) with Mobile Money payment via FedaPay (MTN, Moov) and automatic escrow: funds are held at booking, then released to the driver 24 hours after the trip if no dispute is raised. Driver verification (licence, vehicle), in-app messaging, Firebase push notifications and a Laravel back-office.",
     },
     tags: ["Flutter", "GetX", "Laravel", "FedaPay", "Firebase", "REST API"],
-    architecture: [...GETX_ARCHITECTURE, REST_API_LAYER, MINIZON_SERVICES],
+    architecture: [...GETX_ARCHITECTURE, REST_API_LAYER, MINIZON_SERVICES, MINIZON_API_DOC],
+    architectureVisual: {
+      name: "minizon-api",
+      label: { fr: "Documentation de l'API (Swagger, OpenAPI 3.0)", en: "API documentation (Swagger, OpenAPI 3.0)" },
+      chromeLabel: "MINIZON API · OpenAPI 3.0",
+      stats: [
+        { value: "249", label: { fr: "routes d'API", en: "API routes" } },
+        { value: "54", label: { fr: "modules documentés", en: "documented modules" } },
+        { value: "3", label: { fr: "espaces : admin, conducteur, passager", en: "spaces: admin, driver, passenger" } },
+      ],
+    },
     links: [
       {
         label: { fr: "Voir le design Figma", en: "View Figma design" },
@@ -613,6 +638,138 @@ export const projects: Project[] = [
         detail: {
           fr: "Construire un back-office Laravel dédié — gestion des litiges, commission configurable (10–20 %), supervision des utilisateurs et paiements — permet d'opérer la plateforme sans toucher au code mobile.",
           en: "Building a dedicated Laravel back-office — dispute management, configurable commission (10–20%), user and payment oversight — lets the platform be operated without touching the mobile code.",
+        },
+      },
+    ],
+  },
+  // ── Maison Lagune (démo) ───────────────────────────────────────────────
+  {
+    slug: "maison-lagune",
+    year: "2026",
+    scope: "both",
+    categories: ["web", "design"],
+    name: "Maison Lagune",
+    type: { fr: "Site restaurant · Démo", en: "Restaurant website · Demo" },
+    summary: {
+      fr: "Site de démonstration pour restaurant à Cotonou : carte avec prix en FCFA, pré-commande et réservation envoyées sur WhatsApp, bilingue français / anglais. Établissement fictif.",
+      en: "Demo website for a restaurant in Cotonou: menu with prices in FCFA, pre-orders and table bookings sent through WhatsApp, bilingual French / English. Fictional restaurant.",
+    },
+    description: {
+      fr: "Maison Lagune est un site de démonstration que j'ai conçu et développé pour présenter aux restaurants de Cotonou ce qu'un vrai site peut leur apporter. Le restaurant est fictif, et le site l'indique clairement. On y trouve l'histoire de la maison, les plats signatures, une carte par catégories avec les prix en FCFA, une galerie, un formulaire de réservation et une pré-commande, le tout envoyé directement sur WhatsApp, l'outil que les restaurateurs utilisent déjà au quotidien.",
+      en: "Maison Lagune is a demo website I designed and built to show restaurants in Cotonou what a real website can do for them. The restaurant is fictional, and the site says so clearly. It features the restaurant's story, signature dishes, a menu by category with prices in FCFA, a gallery, a booking form and pre-orders, all sent straight to WhatsApp, the tool restaurant owners already use every day.",
+    },
+    role: {
+      fr: "Designer UI/UX · Développeur front-end React",
+      en: "UI/UX Designer · React Front-end Developer",
+    },
+    duration: { fr: "Démo · 2026", en: "Demo · 2026" },
+    problem: {
+      fr: "Beaucoup de restaurants de Cotonou n'ont qu'une page Facebook ou un numéro de téléphone. Un client qui veut voir la carte, connaître les prix ou réserver une table doit appeler et attendre une réponse, et le restaurant perd des réservations aux heures de pointe.",
+      en: "Many restaurants in Cotonou only have a Facebook page or a phone number. A customer who wants to see the menu, check prices or book a table has to call and wait for an answer, and the restaurant loses bookings at peak times.",
+    },
+    solution: {
+      fr: "Un site élégant, rapide et adapté au mobile : carte par catégories avec les prix en FCFA, panier de pré-commande, formulaire de réservation (date, heure, nombre de personnes, occasion), statut ouvert / fermé en temps réel et horaires. Chaque demande arrive déjà rédigée sur le WhatsApp du restaurant, sans application à installer ni abonnement.",
+      en: "An elegant, fast, mobile-friendly website: a menu by category with prices in FCFA, a pre-order basket, a booking form (date, time, party size, occasion), real-time open / closed status and opening hours. Each request lands pre-written in the restaurant's WhatsApp, with no app to install and no subscription.",
+    },
+    tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "WhatsApp"],
+    links: [
+      {
+        label: { fr: "Voir la démo", en: "View the demo" },
+        href: "https://maison-lagune-cotonou.netlify.app/",
+        type: "demo",
+      },
+    ],
+    screens: [
+      { name: "maison-lagune-1", label: { fr: "Accueil", en: "Home" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
+      { name: "maison-lagune-2", label: { fr: "La carte et la pré-commande", en: "Menu and pre-order" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
+      { name: "maison-lagune-3", label: { fr: "Réservation par WhatsApp", en: "WhatsApp booking" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
+    ],
+    insights: [
+      {
+        title: { fr: "WhatsApp comme caisse d'arrivée", en: "WhatsApp as the front desk" },
+        detail: {
+          fr: "Plutôt qu'un back-office que le restaurateur n'ouvrira jamais, chaque réservation et chaque pré-commande arrive déjà rédigée sur WhatsApp. Le restaurant répond comme d'habitude, mais avec toutes les informations dès le premier message.",
+          en: "Instead of a back-office the owner would never open, every booking and pre-order arrives pre-written in WhatsApp. The restaurant replies as usual, but with all the details from the very first message.",
+        },
+      },
+      {
+        title: { fr: "Les prix, sans détour", en: "Prices, upfront" },
+        detail: {
+          fr: "Afficher la carte avec les prix en FCFA répond à la première question des clients avant même qu'ils appellent, et rassure ceux qui découvrent le lieu.",
+          en: "Showing the menu with prices in FCFA answers customers' first question before they even call, and reassures those discovering the place.",
+        },
+      },
+      {
+        title: { fr: "Une démo honnête", en: "An honest demo" },
+        detail: {
+          fr: "Le bandeau « Démo · restaurant fictif » et le bouton « Je veux le même » transforment la démonstration en outil de prospection, sans jamais faire passer un établissement inventé pour un vrai.",
+          en: "The \"Demo · fictional restaurant\" banner and the \"I want the same\" button turn the demo into a prospecting tool, without ever passing off an invented venue as a real one.",
+        },
+      },
+    ],
+  },
+  // ── Lagune Habitat (démo) ──────────────────────────────────────────────
+  {
+    slug: "lagune-habitat",
+    year: "2026",
+    scope: "both",
+    categories: ["web", "design"],
+    name: "Lagune Habitat",
+    type: { fr: "Site agence immobilière · Démo", en: "Real estate agency website · Demo" },
+    summary: {
+      fr: "Site de démonstration pour agence immobilière à Cotonou : recherche de biens par quartier, budget et nombre de chambres, fiches avec prix en FCFA et demandes de visite sur WhatsApp. Agence fictive.",
+      en: "Demo website for a real estate agency in Cotonou: property search by neighbourhood, budget and bedrooms, listings with prices in FCFA and visit requests through WhatsApp. Fictional agency.",
+    },
+    description: {
+      fr: "Lagune Habitat est un site de démonstration que j'ai conçu et développé pour les agences immobilières de Cotonou. L'agence est fictive, et le site l'indique clairement. Il présente la vente, la location et les résidences meublées, avec une recherche par quartier (Haie Vive, Les Cocotiers, Fidjrossè, Abomey-Calavi, Cadjèhoun), des fiches de biens détaillées, un espace pour les propriétaires qui veulent confier leur bien, une FAQ et des demandes de visite envoyées sur WhatsApp. Bilingue français / anglais.",
+      en: "Lagune Habitat is a demo website I designed and built for real estate agencies in Cotonou. The agency is fictional, and the site says so clearly. It covers sales, rentals and furnished homes, with search by neighbourhood (Haie Vive, Les Cocotiers, Fidjrossè, Abomey-Calavi, Cadjèhoun), detailed property listings, a section for owners who want to list their property, an FAQ and visit requests sent through WhatsApp. Bilingual French / English.",
+    },
+    role: {
+      fr: "Designer UI/UX · Développeur front-end React",
+      en: "UI/UX Designer · React Front-end Developer",
+    },
+    duration: { fr: "Démo · 2026", en: "Demo · 2026" },
+    problem: {
+      fr: "À Cotonou, les biens immobiliers circulent surtout dans des groupes WhatsApp et Facebook : photos éparpillées, prix absents, annonces déjà louées. Les clients perdent du temps, et les agences reçoivent des appels de personnes qui ne correspondent pas au bien.",
+      en: "In Cotonou, properties mostly circulate in WhatsApp and Facebook groups: scattered photos, missing prices, listings already rented. Clients waste time, and agencies get calls from people who aren't a fit for the property.",
+    },
+    solution: {
+      fr: "Un catalogue clair et adapté au mobile : recherche par type (louer, acheter, meublé), quartier, budget et nombre de chambres, fiches avec prix en FCFA, surface et étiquettes (nouveau, baisse de prix), favoris, parcours en trois étapes et formulaire pour les propriétaires. Chaque demande de visite part sur WhatsApp avec la référence du bien, pour que l'agence ne reçoive que des demandes qualifiées.",
+      en: "A clear, mobile-friendly catalogue: search by type (rent, buy, furnished), neighbourhood, budget and bedrooms, listings with prices in FCFA, floor area and labels (new, price drop), favourites, a three-step journey and a form for owners. Each visit request goes to WhatsApp with the property reference, so the agency only gets qualified enquiries.",
+    },
+    tags: ["React", "Vite", "Tailwind CSS", "WhatsApp"],
+    links: [
+      {
+        label: { fr: "Voir la démo", en: "View the demo" },
+        href: "https://lagune-habitat-cotonou.netlify.app/",
+        type: "demo",
+      },
+    ],
+    screens: [
+      { name: "lagune-habitat-1", label: { fr: "Accueil et recherche", en: "Home and search" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
+      { name: "lagune-habitat-2", label: { fr: "Sélection de biens", en: "Featured properties" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
+      { name: "lagune-habitat-3", label: { fr: "Recherche par quartier", en: "Search by neighbourhood" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
+    ],
+    insights: [
+      {
+        title: { fr: "Le quartier d'abord", en: "Neighbourhood first" },
+        detail: {
+          fr: "À Cotonou, on cherche d'abord un quartier, ensuite un bien. Commencer la recherche par Haie Vive, Fidjrossè ou Les Cocotiers colle à la façon dont les clients pensent vraiment.",
+          en: "In Cotonou, people look for a neighbourhood first and a property second. Starting the search with Haie Vive, Fidjrossè or Les Cocotiers matches how clients actually think.",
+        },
+      },
+      {
+        title: { fr: "Des demandes qualifiées", en: "Qualified enquiries" },
+        detail: {
+          fr: "La demande de visite part sur WhatsApp avec la référence du bien. L'agent sait immédiatement de quel bien il s'agit, sans échange de captures d'écran.",
+          en: "The visit request goes to WhatsApp with the property reference. The agent knows straight away which property it is, with no back-and-forth screenshots.",
+        },
+      },
+      {
+        title: { fr: "Aucun faux avis", en: "No fake reviews" },
+        detail: {
+          fr: "L'espace avis explique qu'il affichera les avis Google vérifiés de l'agence réelle. La démo n'invente aucun témoignage : la confiance commence par l'honnêteté.",
+          en: "The reviews section explains that it will show the real agency's verified Google reviews. The demo invents no testimonials: trust starts with honesty.",
         },
       },
     ],

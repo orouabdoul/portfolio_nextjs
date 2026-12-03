@@ -203,6 +203,11 @@ export default function ProjectsSection() {
                           </span>
                           {project.links.some((l) => l.type === "website") ? (locale === "en" ? "Live" : "En ligne") : "Play Store"}
                         </span>
+                      ) : project.links.some((l) => l.type === "demo") ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-bg/80 px-2.5 py-1 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-wider text-amber-500 backdrop-blur-md [.light_&]:text-amber-700">
+                          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                          {locale === "en" ? "Live demo" : "Démo en ligne"}
+                        </span>
                       ) : (
                         <span />
                       )}

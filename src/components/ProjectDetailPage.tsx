@@ -449,6 +449,36 @@ export default function ProjectDetailPage({ slug }: { slug: string }) {
                 </FadeInView>
               ))}
             </div>
+
+            {project.architectureVisual && (
+              <FadeInView delay={0.15}>
+                <div className="mt-10 grid items-center gap-8 rounded-3xl border border-line bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+                  <figure className="flex flex-col gap-3">
+                    <PortfolioScreen
+                      name={project.architectureVisual.name}
+                      alt={`${project.name} — ${project.architectureVisual.label[locale]}`}
+                      sizes="(max-width: 1023px) 90vw, 55vw"
+                      frame="web"
+                      chromeLabel={project.architectureVisual.chromeLabel}
+                      className="w-full drop-shadow-2xl"
+                    />
+                    <figcaption className="text-center font-['Manrope'] text-sm font-medium text-muted">
+                      {project.architectureVisual.label[locale]}
+                    </figcaption>
+                  </figure>
+                  {project.architectureVisual.stats && (
+                    <dl className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-5">
+                      {project.architectureVisual.stats.map((stat) => (
+                        <div key={stat.value + stat.label.en} className="rounded-2xl border border-line bg-surface-2/50 p-4 sm:p-5">
+                          <dt className="font-['Sora'] text-2xl font-bold text-accent-hi sm:text-4xl">{stat.value}</dt>
+                          <dd className="mt-1 font-['Manrope'] text-xs leading-5 text-muted sm:text-sm">{stat.label[locale]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </div>
+              </FadeInView>
+            )}
           </div>
         </section>
       )}
