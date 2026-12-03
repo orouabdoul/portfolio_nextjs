@@ -108,6 +108,91 @@ const MINIZON_SERVICES: ArchitectureItem = {
 };
 
 export const projects: Project[] = [
+  // ── MINIZON ─────────────────────────────────────────────────────────────
+  {
+    slug: "minizon",
+    year: "2025",
+    scope: "both",
+    categories: ["mobile", "design"],
+    name: "MINIZON",
+    type: { fr: "Covoiturage · Application mobile", en: "Ride-sharing · Mobile app" },
+    summary: {
+      fr: "Application Android & iOS de covoiturage au Bénin — paiement Mobile Money avec entiercement automatique, vérification des conducteurs et messagerie intégrée. Conçue et développée de bout en bout, en solo.",
+      en: "Android & iOS ride-sharing app for Benin — Mobile Money payment with automatic escrow, driver verification and in-app messaging. Designed and built end-to-end, solo.",
+    },
+    description: {
+      fr: "MINIZON est une application Flutter complète de covoiturage pour Android & iOS, conçue et développée en solo pour le marché béninois. J'ai pris en charge l'intégralité du produit : UX, interface, back-end Laravel (API REST + back-office), paiements Mobile Money via FedaPay avec entiercement, vérification des conducteurs, messagerie et notifications push Firebase. L'application est en phase de test, avec une sortie Play Store prévue.",
+      en: "MINIZON is a full Flutter ride-sharing app for Android & iOS, designed and built solo for the Beninese market. I handled the full product: UX, interface, Laravel backend (REST API + back-office), Mobile Money payments via FedaPay with escrow, driver verification, messaging and Firebase push notifications. The app is in testing, with a Play Store release coming soon.",
+    },
+    role: {
+      fr: "Designer UI/UX · Développeur Flutter & Laravel (solo)",
+      en: "UI/UX Designer · Flutter & Laravel Developer (solo)",
+    },
+    duration: { fr: "En phase de test", en: "In testing" },
+    problem: {
+      fr: "Les conducteurs et passagers au Bénin n'avaient pas de plateforme locale de covoiturage adaptée — pas de paiement Mobile Money intégré, pas de vérification des conducteurs, pas de système de litiges. Les mises en relation se faisaient de façon informelle, sans traçabilité ni sécurité.",
+      en: "Drivers and passengers in Benin had no local ride-sharing platform adapted to their context — no integrated Mobile Money payment, no driver verification, no dispute system. Connections happened informally, with no traceability or safety.",
+    },
+    solution: {
+      fr: "Une application Flutter (Android & iOS) avec paiement Mobile Money via FedaPay (MTN, Moov) et entiercement automatique : les fonds sont bloqués à la réservation, puis libérés au conducteur 24 h après le trajet si aucun litige n'est ouvert. Vérification des conducteurs (permis, véhicule), messagerie intégrée, notifications push Firebase et back-office Laravel.",
+      en: "A Flutter app (Android & iOS) with Mobile Money payment via FedaPay (MTN, Moov) and automatic escrow: funds are held at booking, then released to the driver 24 hours after the trip if no dispute is raised. Driver verification (licence, vehicle), in-app messaging, Firebase push notifications and a Laravel back-office.",
+    },
+    tags: ["Flutter", "GetX", "Laravel", "FedaPay", "Firebase", "REST API"],
+    architecture: [...GETX_ARCHITECTURE, REST_API_LAYER, MINIZON_SERVICES, MINIZON_API_DOC],
+    architectureVisual: {
+      name: "minizon-api",
+      label: { fr: "Documentation de l'API (Swagger, OpenAPI 3.0)", en: "API documentation (Swagger, OpenAPI 3.0)" },
+      chromeLabel: "MINIZON API · OpenAPI 3.0",
+      stats: [
+        { value: "249", label: { fr: "routes d'API", en: "API routes" } },
+        { value: "54", label: { fr: "modules documentés", en: "documented modules" } },
+        { value: "3", label: { fr: "espaces : admin, conducteur, passager", en: "spaces: admin, driver, passenger" } },
+      ],
+    },
+    links: [
+      {
+        label: { fr: "Voir le design Figma", en: "View Figma design" },
+        href: "https://www.figma.com/design/NzlZqIrdzZSJtjiK1PRvW2/MINIZON?node-id=369-44&p=f&t=YSGqCJCJXaVzJnDV-0",
+        type: "prototype",
+      },
+    ],
+    screens: [
+      { name: "minizon-1", label: { fr: "Capture 1", en: "Screen 1" } },
+      { name: "minizon-2", label: { fr: "Capture 2", en: "Screen 2" } },
+      { name: "minizon-3", label: { fr: "Capture 3", en: "Screen 3" } },
+      { name: "minizon-4", label: { fr: "Capture 4", en: "Screen 4" } },
+      { name: "minizon-5", label: { fr: "Capture 5", en: "Screen 5" } },
+      { name: "minizon-6", label: { fr: "Capture 6", en: "Screen 6" } },
+      { name: "minizon-7", label: { fr: "Capture 7", en: "Screen 7" } },
+      { name: "minizon-8", label: { fr: "Capture 8", en: "Screen 8" } },
+      { name: "minizon-9", label: { fr: "Capture 9", en: "Screen 9" } },
+      { name: "minizon-10", label: { fr: "Capture 10", en: "Screen 10" } },
+      { name: "minizon-11", label: { fr: "Capture 11", en: "Screen 11" } },
+    ],
+    insights: [
+      {
+        title: { fr: "L'entiercement comme garantie", en: "Escrow as trust" },
+        detail: {
+          fr: "Bloquer les fonds à la réservation et les libérer automatiquement 24 h après le trajet supprime le risque d'impayé pour le conducteur et rassure le passager — sans intermédiaire humain.",
+          en: "Holding funds at booking and releasing them automatically 24 hours after the trip eliminates non-payment risk for the driver and reassures the passenger — without a human intermediary.",
+        },
+      },
+      {
+        title: { fr: "La vérification comme différenciation", en: "Verification as differentiation" },
+        detail: {
+          fr: "Exiger permis de conduire, documents du véhicule et obtenir un badge 'vérifié' avant d'accepter des courses crée un niveau de confiance que les mises en relation informelles ne peuvent pas offrir.",
+          en: "Requiring a driving licence, vehicle documents and earning a 'verified' badge before accepting rides creates a level of trust that informal connections cannot offer.",
+        },
+      },
+      {
+        title: { fr: "Un back-office indépendant", en: "An independent back-office" },
+        detail: {
+          fr: "Construire un back-office Laravel dédié — gestion des litiges, commission configurable (10–20 %), supervision des utilisateurs et paiements — permet d'opérer la plateforme sans toucher au code mobile.",
+          en: "Building a dedicated Laravel back-office — dispute management, configurable commission (10–20%), user and payment oversight — lets the platform be operated without touching the mobile code.",
+        },
+      },
+    ],
+  },
   // ── MyMonto ─────────────────────────────────────────────────────────────
   {
     slug: "mymonto",
@@ -178,6 +263,79 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "devlink-africa",
+    year: "2026",
+    scope: "dev",
+    categories: ["web"],
+    name: "DevLink Africa",
+    type: { fr: "Plateforme communautaire · Développement web", en: "Community platform · Web development" },
+    summary: {
+      fr: "Plateforme communautaire pour développeurs africains — discussions, ressources, profils et code en temps réel. Conçue et développée de bout en bout.",
+      en: "Community platform for African developers — discussions, resources, profiles and live code blocks. Designed and built end-to-end.",
+    },
+    description: {
+      fr: "DevLink Africa est une plateforme web full-stack dédiée aux développeurs du continent africain. J'ai conçu et développé l'intégralité du produit : authentification, profils développeurs, fil de discussions (Questions, Discussions, Ressources), rendu Markdown avec coloration syntaxique, likes, recherche et filtres par pays (54 pays africains). La plateforme est disponible en français et en anglais.",
+      en: "DevLink Africa is a full-stack web platform dedicated to African developers. I designed and built the entire product: authentication, developer profiles, discussion feed (Questions, Discussions, Resources), Markdown rendering with syntax highlighting, likes, search and country filters (54 African countries). The platform is available in French and English.",
+    },
+    role: {
+      fr: "Développeur full-stack",
+      en: "Full-stack developer",
+    },
+    duration: { fr: "3 mois", en: "3 months" },
+    problem: {
+      fr: "Les développeurs africains manquaient d'un espace communautaire centré sur leurs réalités — langues locales, contexte continental, besoins techniques spécifiques. Les plateformes existantes comme Stack Overflow ou GitHub Discussions ne répondaient pas à ces particularités.",
+      en: "African developers lacked a community space centered on their realities — local languages, continental context, specific technical needs. Existing platforms like Stack Overflow or GitHub Discussions did not address these specificities.",
+    },
+    solution: {
+      fr: "Une plateforme communautaire multilingue (FR/EN) avec trois types de contenus — Questions, Discussions, Ressources — un profil développeur complet, un fil en temps réel, et des filtres par pays. Architecture Laravel + Vue.js + Inertia.js pour une expérience SPA fluide sans API REST séparée.",
+      en: "A multilingual (FR/EN) community platform with three content types — Questions, Discussions, Resources — a complete developer profile, a real-time feed, and country filters. Laravel + Vue.js + Inertia.js architecture for a smooth SPA experience without a separate REST API.",
+    },
+    tags: ["Laravel", "Vue.js", "Inertia.js", "Tailwind CSS", "MySQL"],
+    links: [
+      {
+        label: { fr: "Voir la plateforme", en: "View platform" },
+        href: "https://devlinkafrica.alwaysdata.net",
+        type: "website",
+      },
+      {
+        label: { fr: "Code source", en: "Source code" },
+        href: "https://github.com/orouabdoul/devlink-africa",
+        type: "github",
+      },
+    ],
+    screens: [
+      { name: "devlink-africa-accueil",     label: { fr: "Accueil",      en: "Home" },        frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
+      { name: "devlink-africa-fil",         label: { fr: "Fil",          en: "Feed" },        frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
+      { name: "devlink-africa-discussion",  label: { fr: "Discussion",   en: "Discussion" },  frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
+      { name: "devlink-africa-developpeurs",label: { fr: "Développeurs", en: "Developers" },  frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
+    ],
+    video: "/videos/devlink-africa-demo.mp4",
+    videoChromeLabel: "devlinkafrica.alwaysdata.net",
+    insights: [
+      {
+        title: { fr: "Trois types, une expérience", en: "Three types, one experience" },
+        detail: {
+          fr: "Distinguer Questions, Discussions et Ressources structure les échanges sans fragmenter la communauté. Un fil unifié les réunit, avec des badges de type bien visibles pour orienter rapidement.",
+          en: "Distinguishing Questions, Discussions, and Resources structures exchanges without fragmenting the community. A unified feed brings them together, with clearly visible type badges for quick orientation.",
+        },
+      },
+      {
+        title: { fr: "Le continent comme filtre", en: "The continent as filter" },
+        detail: {
+          fr: "Intégrer les 54 pays africains comme filtre natif transforme la géographie en atout communautaire. Les développeurs trouvent des pairs dans leur contexte, sans chercher.",
+          en: "Integrating all 54 African countries as a native filter turns geography into a community asset. Developers find peers in their context, without searching.",
+        },
+      },
+      {
+        title: { fr: "Le code au centre", en: "Code at the center" },
+        detail: {
+          fr: "Le rendu Markdown avec coloration syntaxique est une décision fondamentale : les discussions techniques restent lisibles, copiables, partageable — sans quitter la plateforme.",
+          en: "Markdown rendering with syntax highlighting is a fundamental decision: technical discussions remain readable, copyable, shareable — without leaving the platform.",
+        },
+      },
+    ],
+  },
   // ── DoroFaba ─────────────────────────────────────────────────────────────
   {
     slug: "dorofaba",
@@ -240,6 +398,138 @@ export const projects: Project[] = [
         detail: {
           fr: "Remplacer email + mot de passe par un login numéro de téléphone réduit les abandons à l'inscription de façon spectaculaire dans un contexte où beaucoup d'utilisateurs n'ont pas d'adresse email active.",
           en: "Replacing email + password with a phone-number login dramatically reduces sign-up drop-offs in a context where many users don't have an active email address.",
+        },
+      },
+    ],
+  },
+  // ── Maison Lagune (démo) ───────────────────────────────────────────────
+  {
+    slug: "maison-lagune",
+    year: "2026",
+    scope: "both",
+    categories: ["web", "design"],
+    name: "Maison Lagune",
+    type: { fr: "Site restaurant · Démo", en: "Restaurant website · Demo" },
+    summary: {
+      fr: "Site de démonstration pour restaurant à Cotonou : carte avec prix en FCFA, pré-commande et réservation envoyées sur WhatsApp, bilingue français / anglais. Établissement fictif.",
+      en: "Demo website for a restaurant in Cotonou: menu with prices in FCFA, pre-orders and table bookings sent through WhatsApp, bilingual French / English. Fictional restaurant.",
+    },
+    description: {
+      fr: "Maison Lagune est un site de démonstration que j'ai conçu et développé pour présenter aux restaurants de Cotonou ce qu'un vrai site peut leur apporter. Le restaurant est fictif, et le site l'indique clairement. On y trouve l'histoire de la maison, les plats signatures, une carte par catégories avec les prix en FCFA, une galerie, un formulaire de réservation et une pré-commande, le tout envoyé directement sur WhatsApp, l'outil que les restaurateurs utilisent déjà au quotidien.",
+      en: "Maison Lagune is a demo website I designed and built to show restaurants in Cotonou what a real website can do for them. The restaurant is fictional, and the site says so clearly. It features the restaurant's story, signature dishes, a menu by category with prices in FCFA, a gallery, a booking form and pre-orders, all sent straight to WhatsApp, the tool restaurant owners already use every day.",
+    },
+    role: {
+      fr: "Designer UI/UX · Développeur front-end React",
+      en: "UI/UX Designer · React Front-end Developer",
+    },
+    duration: { fr: "Démo · 2026", en: "Demo · 2026" },
+    problem: {
+      fr: "Beaucoup de restaurants de Cotonou n'ont qu'une page Facebook ou un numéro de téléphone. Un client qui veut voir la carte, connaître les prix ou réserver une table doit appeler et attendre une réponse, et le restaurant perd des réservations aux heures de pointe.",
+      en: "Many restaurants in Cotonou only have a Facebook page or a phone number. A customer who wants to see the menu, check prices or book a table has to call and wait for an answer, and the restaurant loses bookings at peak times.",
+    },
+    solution: {
+      fr: "Un site élégant, rapide et adapté au mobile : carte par catégories avec les prix en FCFA, panier de pré-commande, formulaire de réservation (date, heure, nombre de personnes, occasion), statut ouvert / fermé en temps réel et horaires. Chaque demande arrive déjà rédigée sur le WhatsApp du restaurant, sans application à installer ni abonnement.",
+      en: "An elegant, fast, mobile-friendly website: a menu by category with prices in FCFA, a pre-order basket, a booking form (date, time, party size, occasion), real-time open / closed status and opening hours. Each request lands pre-written in the restaurant's WhatsApp, with no app to install and no subscription.",
+    },
+    tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "WhatsApp"],
+    links: [
+      {
+        label: { fr: "Voir la démo", en: "View the demo" },
+        href: "https://maison-lagune-cotonou.netlify.app/",
+        type: "demo",
+      },
+    ],
+    screens: [
+      { name: "maison-lagune-1", label: { fr: "Accueil", en: "Home" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
+      { name: "maison-lagune-2", label: { fr: "La carte et la pré-commande", en: "Menu and pre-order" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
+      { name: "maison-lagune-3", label: { fr: "Réservation par WhatsApp", en: "WhatsApp booking" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
+    ],
+    insights: [
+      {
+        title: { fr: "WhatsApp comme caisse d'arrivée", en: "WhatsApp as the front desk" },
+        detail: {
+          fr: "Plutôt qu'un back-office que le restaurateur n'ouvrira jamais, chaque réservation et chaque pré-commande arrive déjà rédigée sur WhatsApp. Le restaurant répond comme d'habitude, mais avec toutes les informations dès le premier message.",
+          en: "Instead of a back-office the owner would never open, every booking and pre-order arrives pre-written in WhatsApp. The restaurant replies as usual, but with all the details from the very first message.",
+        },
+      },
+      {
+        title: { fr: "Les prix, sans détour", en: "Prices, upfront" },
+        detail: {
+          fr: "Afficher la carte avec les prix en FCFA répond à la première question des clients avant même qu'ils appellent, et rassure ceux qui découvrent le lieu.",
+          en: "Showing the menu with prices in FCFA answers customers' first question before they even call, and reassures those discovering the place.",
+        },
+      },
+      {
+        title: { fr: "Une démo honnête", en: "An honest demo" },
+        detail: {
+          fr: "Le bandeau « Démo · restaurant fictif » et le bouton « Je veux le même » transforment la démonstration en outil de prospection, sans jamais faire passer un établissement inventé pour un vrai.",
+          en: "The \"Demo · fictional restaurant\" banner and the \"I want the same\" button turn the demo into a prospecting tool, without ever passing off an invented venue as a real one.",
+        },
+      },
+    ],
+  },
+  // ── Lagune Habitat (démo) ──────────────────────────────────────────────
+  {
+    slug: "lagune-habitat",
+    year: "2026",
+    scope: "both",
+    categories: ["web", "design"],
+    name: "Lagune Habitat",
+    type: { fr: "Site agence immobilière · Démo", en: "Real estate agency website · Demo" },
+    summary: {
+      fr: "Site de démonstration pour agence immobilière à Cotonou : recherche de biens par quartier, budget et nombre de chambres, fiches avec prix en FCFA et demandes de visite sur WhatsApp. Agence fictive.",
+      en: "Demo website for a real estate agency in Cotonou: property search by neighbourhood, budget and bedrooms, listings with prices in FCFA and visit requests through WhatsApp. Fictional agency.",
+    },
+    description: {
+      fr: "Lagune Habitat est un site de démonstration que j'ai conçu et développé pour les agences immobilières de Cotonou. L'agence est fictive, et le site l'indique clairement. Il présente la vente, la location et les résidences meublées, avec une recherche par quartier (Haie Vive, Les Cocotiers, Fidjrossè, Abomey-Calavi, Cadjèhoun), des fiches de biens détaillées, un espace pour les propriétaires qui veulent confier leur bien, une FAQ et des demandes de visite envoyées sur WhatsApp. Bilingue français / anglais.",
+      en: "Lagune Habitat is a demo website I designed and built for real estate agencies in Cotonou. The agency is fictional, and the site says so clearly. It covers sales, rentals and furnished homes, with search by neighbourhood (Haie Vive, Les Cocotiers, Fidjrossè, Abomey-Calavi, Cadjèhoun), detailed property listings, a section for owners who want to list their property, an FAQ and visit requests sent through WhatsApp. Bilingual French / English.",
+    },
+    role: {
+      fr: "Designer UI/UX · Développeur front-end React",
+      en: "UI/UX Designer · React Front-end Developer",
+    },
+    duration: { fr: "Démo · 2026", en: "Demo · 2026" },
+    problem: {
+      fr: "À Cotonou, les biens immobiliers circulent surtout dans des groupes WhatsApp et Facebook : photos éparpillées, prix absents, annonces déjà louées. Les clients perdent du temps, et les agences reçoivent des appels de personnes qui ne correspondent pas au bien.",
+      en: "In Cotonou, properties mostly circulate in WhatsApp and Facebook groups: scattered photos, missing prices, listings already rented. Clients waste time, and agencies get calls from people who aren't a fit for the property.",
+    },
+    solution: {
+      fr: "Un catalogue clair et adapté au mobile : recherche par type (louer, acheter, meublé), quartier, budget et nombre de chambres, fiches avec prix en FCFA, surface et étiquettes (nouveau, baisse de prix), favoris, parcours en trois étapes et formulaire pour les propriétaires. Chaque demande de visite part sur WhatsApp avec la référence du bien, pour que l'agence ne reçoive que des demandes qualifiées.",
+      en: "A clear, mobile-friendly catalogue: search by type (rent, buy, furnished), neighbourhood, budget and bedrooms, listings with prices in FCFA, floor area and labels (new, price drop), favourites, a three-step journey and a form for owners. Each visit request goes to WhatsApp with the property reference, so the agency only gets qualified enquiries.",
+    },
+    tags: ["React", "Vite", "Tailwind CSS", "WhatsApp"],
+    links: [
+      {
+        label: { fr: "Voir la démo", en: "View the demo" },
+        href: "https://lagune-habitat-cotonou.netlify.app/",
+        type: "demo",
+      },
+    ],
+    screens: [
+      { name: "lagune-habitat-1", label: { fr: "Accueil et recherche", en: "Home and search" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
+      { name: "lagune-habitat-2", label: { fr: "Sélection de biens", en: "Featured properties" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
+      { name: "lagune-habitat-3", label: { fr: "Recherche par quartier", en: "Search by neighbourhood" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
+    ],
+    insights: [
+      {
+        title: { fr: "Le quartier d'abord", en: "Neighbourhood first" },
+        detail: {
+          fr: "À Cotonou, on cherche d'abord un quartier, ensuite un bien. Commencer la recherche par Haie Vive, Fidjrossè ou Les Cocotiers colle à la façon dont les clients pensent vraiment.",
+          en: "In Cotonou, people look for a neighbourhood first and a property second. Starting the search with Haie Vive, Fidjrossè or Les Cocotiers matches how clients actually think.",
+        },
+      },
+      {
+        title: { fr: "Des demandes qualifiées", en: "Qualified enquiries" },
+        detail: {
+          fr: "La demande de visite part sur WhatsApp avec la référence du bien. L'agent sait immédiatement de quel bien il s'agit, sans échange de captures d'écran.",
+          en: "The visit request goes to WhatsApp with the property reference. The agent knows straight away which property it is, with no back-and-forth screenshots.",
+        },
+      },
+      {
+        title: { fr: "Aucun faux avis", en: "No fake reviews" },
+        detail: {
+          fr: "L'espace avis explique qu'il affichera les avis Google vérifiés de l'agence réelle. La démo n'invente aucun témoignage : la confiance commence par l'honnêteté.",
+          en: "The reviews section explains that it will show the real agency's verified Google reviews. The demo invents no testimonials: trust starts with honesty.",
         },
       },
     ],
@@ -314,79 +604,6 @@ export const projects: Project[] = [
         detail: {
           fr: "Une application utilisée sur les marchés agricoles doit être lisible en plein soleil, rapide sur une connexion lente et intuitive sans formation. Ces contraintes réelles ont guidé les décisions d'interface tout au long du projet.",
           en: "An app used on agricultural markets must be readable in full sunlight, fast on a slow connection and intuitive without training. These real constraints guided interface decisions throughout the project.",
-        },
-      },
-    ],
-  },
-  {
-    slug: "devlink-africa",
-    year: "2026",
-    scope: "dev",
-    categories: ["web"],
-    name: "DevLink Africa",
-    type: { fr: "Plateforme communautaire · Développement web", en: "Community platform · Web development" },
-    summary: {
-      fr: "Plateforme communautaire pour développeurs africains — discussions, ressources, profils et code en temps réel. Conçue et développée de bout en bout.",
-      en: "Community platform for African developers — discussions, resources, profiles and live code blocks. Designed and built end-to-end.",
-    },
-    description: {
-      fr: "DevLink Africa est une plateforme web full-stack dédiée aux développeurs du continent africain. J'ai conçu et développé l'intégralité du produit : authentification, profils développeurs, fil de discussions (Questions, Discussions, Ressources), rendu Markdown avec coloration syntaxique, likes, recherche et filtres par pays (54 pays africains). La plateforme est disponible en français et en anglais.",
-      en: "DevLink Africa is a full-stack web platform dedicated to African developers. I designed and built the entire product: authentication, developer profiles, discussion feed (Questions, Discussions, Resources), Markdown rendering with syntax highlighting, likes, search and country filters (54 African countries). The platform is available in French and English.",
-    },
-    role: {
-      fr: "Développeur full-stack",
-      en: "Full-stack developer",
-    },
-    duration: { fr: "3 mois", en: "3 months" },
-    problem: {
-      fr: "Les développeurs africains manquaient d'un espace communautaire centré sur leurs réalités — langues locales, contexte continental, besoins techniques spécifiques. Les plateformes existantes comme Stack Overflow ou GitHub Discussions ne répondaient pas à ces particularités.",
-      en: "African developers lacked a community space centered on their realities — local languages, continental context, specific technical needs. Existing platforms like Stack Overflow or GitHub Discussions did not address these specificities.",
-    },
-    solution: {
-      fr: "Une plateforme communautaire multilingue (FR/EN) avec trois types de contenus — Questions, Discussions, Ressources — un profil développeur complet, un fil en temps réel, et des filtres par pays. Architecture Laravel + Vue.js + Inertia.js pour une expérience SPA fluide sans API REST séparée.",
-      en: "A multilingual (FR/EN) community platform with three content types — Questions, Discussions, Resources — a complete developer profile, a real-time feed, and country filters. Laravel + Vue.js + Inertia.js architecture for a smooth SPA experience without a separate REST API.",
-    },
-    tags: ["Laravel", "Vue.js", "Inertia.js", "Tailwind CSS", "MySQL"],
-    links: [
-      {
-        label: { fr: "Voir la plateforme", en: "View platform" },
-        href: "https://devlinkafrica.alwaysdata.net",
-        type: "website",
-      },
-      {
-        label: { fr: "Code source", en: "Source code" },
-        href: "https://github.com/orouabdoul/devlink-africa",
-        type: "github",
-      },
-    ],
-    screens: [
-      { name: "devlink-africa-accueil",     label: { fr: "Accueil",      en: "Home" },        frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
-      { name: "devlink-africa-fil",         label: { fr: "Fil",          en: "Feed" },        frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
-      { name: "devlink-africa-discussion",  label: { fr: "Discussion",   en: "Discussion" },  frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
-      { name: "devlink-africa-developpeurs",label: { fr: "Développeurs", en: "Developers" },  frame: "web", chromeLabel: "devlinkafrica.alwaysdata.net" },
-    ],
-    video: "/videos/devlink-africa-demo.mp4",
-    videoChromeLabel: "devlinkafrica.alwaysdata.net",
-    insights: [
-      {
-        title: { fr: "Trois types, une expérience", en: "Three types, one experience" },
-        detail: {
-          fr: "Distinguer Questions, Discussions et Ressources structure les échanges sans fragmenter la communauté. Un fil unifié les réunit, avec des badges de type bien visibles pour orienter rapidement.",
-          en: "Distinguishing Questions, Discussions, and Resources structures exchanges without fragmenting the community. A unified feed brings them together, with clearly visible type badges for quick orientation.",
-        },
-      },
-      {
-        title: { fr: "Le continent comme filtre", en: "The continent as filter" },
-        detail: {
-          fr: "Intégrer les 54 pays africains comme filtre natif transforme la géographie en atout communautaire. Les développeurs trouvent des pairs dans leur contexte, sans chercher.",
-          en: "Integrating all 54 African countries as a native filter turns geography into a community asset. Developers find peers in their context, without searching.",
-        },
-      },
-      {
-        title: { fr: "Le code au centre", en: "Code at the center" },
-        detail: {
-          fr: "Le rendu Markdown avec coloration syntaxique est une décision fondamentale : les discussions techniques restent lisibles, copiables, partageable — sans quitter la plateforme.",
-          en: "Markdown rendering with syntax highlighting is a fundamental decision: technical discussions remain readable, copyable, shareable — without leaving the platform.",
         },
       },
     ],
@@ -553,223 +770,6 @@ export const projects: Project[] = [
         detail: {
           fr: "La transition numérique dans la santé échoue souvent par résistance au changement. Concevoir une app médecin qui mime le flux d'une consultation classique — accueil, examen, prescription — réduit la friction d'adoption.",
           en: "Digital transition in healthcare often fails due to resistance to change. Designing a doctor app that mirrors the flow of a classic consultation — intake, examination, prescription — reduces adoption friction.",
-        },
-      },
-    ],
-  },
-  // ── MINIZON ─────────────────────────────────────────────────────────────
-  {
-    slug: "minizon",
-    year: "2025",
-    scope: "both",
-    categories: ["mobile", "design"],
-    name: "MINIZON",
-    type: { fr: "Covoiturage · Application mobile", en: "Ride-sharing · Mobile app" },
-    summary: {
-      fr: "Application Android & iOS de covoiturage au Bénin — paiement Mobile Money avec entiercement automatique, vérification des conducteurs et messagerie intégrée. Conçue et développée de bout en bout, en solo.",
-      en: "Android & iOS ride-sharing app for Benin — Mobile Money payment with automatic escrow, driver verification and in-app messaging. Designed and built end-to-end, solo.",
-    },
-    description: {
-      fr: "MINIZON est une application Flutter complète de covoiturage pour Android & iOS, conçue et développée en solo pour le marché béninois. J'ai pris en charge l'intégralité du produit : UX, interface, back-end Laravel (API REST + back-office), paiements Mobile Money via FedaPay avec entiercement, vérification des conducteurs, messagerie et notifications push Firebase. L'application est en phase de test, avec une sortie Play Store prévue.",
-      en: "MINIZON is a full Flutter ride-sharing app for Android & iOS, designed and built solo for the Beninese market. I handled the full product: UX, interface, Laravel backend (REST API + back-office), Mobile Money payments via FedaPay with escrow, driver verification, messaging and Firebase push notifications. The app is in testing, with a Play Store release coming soon.",
-    },
-    role: {
-      fr: "Designer UI/UX · Développeur Flutter & Laravel (solo)",
-      en: "UI/UX Designer · Flutter & Laravel Developer (solo)",
-    },
-    duration: { fr: "En phase de test", en: "In testing" },
-    problem: {
-      fr: "Les conducteurs et passagers au Bénin n'avaient pas de plateforme locale de covoiturage adaptée — pas de paiement Mobile Money intégré, pas de vérification des conducteurs, pas de système de litiges. Les mises en relation se faisaient de façon informelle, sans traçabilité ni sécurité.",
-      en: "Drivers and passengers in Benin had no local ride-sharing platform adapted to their context — no integrated Mobile Money payment, no driver verification, no dispute system. Connections happened informally, with no traceability or safety.",
-    },
-    solution: {
-      fr: "Une application Flutter (Android & iOS) avec paiement Mobile Money via FedaPay (MTN, Moov) et entiercement automatique : les fonds sont bloqués à la réservation, puis libérés au conducteur 24 h après le trajet si aucun litige n'est ouvert. Vérification des conducteurs (permis, véhicule), messagerie intégrée, notifications push Firebase et back-office Laravel.",
-      en: "A Flutter app (Android & iOS) with Mobile Money payment via FedaPay (MTN, Moov) and automatic escrow: funds are held at booking, then released to the driver 24 hours after the trip if no dispute is raised. Driver verification (licence, vehicle), in-app messaging, Firebase push notifications and a Laravel back-office.",
-    },
-    tags: ["Flutter", "GetX", "Laravel", "FedaPay", "Firebase", "REST API"],
-    architecture: [...GETX_ARCHITECTURE, REST_API_LAYER, MINIZON_SERVICES, MINIZON_API_DOC],
-    architectureVisual: {
-      name: "minizon-api",
-      label: { fr: "Documentation de l'API (Swagger, OpenAPI 3.0)", en: "API documentation (Swagger, OpenAPI 3.0)" },
-      chromeLabel: "MINIZON API · OpenAPI 3.0",
-      stats: [
-        { value: "249", label: { fr: "routes d'API", en: "API routes" } },
-        { value: "54", label: { fr: "modules documentés", en: "documented modules" } },
-        { value: "3", label: { fr: "espaces : admin, conducteur, passager", en: "spaces: admin, driver, passenger" } },
-      ],
-    },
-    links: [
-      {
-        label: { fr: "Voir le design Figma", en: "View Figma design" },
-        href: "https://www.figma.com/design/NzlZqIrdzZSJtjiK1PRvW2/MINIZON?node-id=369-44&p=f&t=YSGqCJCJXaVzJnDV-0",
-        type: "prototype",
-      },
-    ],
-    screens: [
-      { name: "minizon-1", label: { fr: "Capture 1", en: "Screen 1" } },
-      { name: "minizon-2", label: { fr: "Capture 2", en: "Screen 2" } },
-      { name: "minizon-3", label: { fr: "Capture 3", en: "Screen 3" } },
-      { name: "minizon-4", label: { fr: "Capture 4", en: "Screen 4" } },
-      { name: "minizon-5", label: { fr: "Capture 5", en: "Screen 5" } },
-      { name: "minizon-6", label: { fr: "Capture 6", en: "Screen 6" } },
-      { name: "minizon-7", label: { fr: "Capture 7", en: "Screen 7" } },
-      { name: "minizon-8", label: { fr: "Capture 8", en: "Screen 8" } },
-      { name: "minizon-9", label: { fr: "Capture 9", en: "Screen 9" } },
-      { name: "minizon-10", label: { fr: "Capture 10", en: "Screen 10" } },
-      { name: "minizon-11", label: { fr: "Capture 11", en: "Screen 11" } },
-    ],
-    insights: [
-      {
-        title: { fr: "L'entiercement comme garantie", en: "Escrow as trust" },
-        detail: {
-          fr: "Bloquer les fonds à la réservation et les libérer automatiquement 24 h après le trajet supprime le risque d'impayé pour le conducteur et rassure le passager — sans intermédiaire humain.",
-          en: "Holding funds at booking and releasing them automatically 24 hours after the trip eliminates non-payment risk for the driver and reassures the passenger — without a human intermediary.",
-        },
-      },
-      {
-        title: { fr: "La vérification comme différenciation", en: "Verification as differentiation" },
-        detail: {
-          fr: "Exiger permis de conduire, documents du véhicule et obtenir un badge 'vérifié' avant d'accepter des courses crée un niveau de confiance que les mises en relation informelles ne peuvent pas offrir.",
-          en: "Requiring a driving licence, vehicle documents and earning a 'verified' badge before accepting rides creates a level of trust that informal connections cannot offer.",
-        },
-      },
-      {
-        title: { fr: "Un back-office indépendant", en: "An independent back-office" },
-        detail: {
-          fr: "Construire un back-office Laravel dédié — gestion des litiges, commission configurable (10–20 %), supervision des utilisateurs et paiements — permet d'opérer la plateforme sans toucher au code mobile.",
-          en: "Building a dedicated Laravel back-office — dispute management, configurable commission (10–20%), user and payment oversight — lets the platform be operated without touching the mobile code.",
-        },
-      },
-    ],
-  },
-  // ── Maison Lagune (démo) ───────────────────────────────────────────────
-  {
-    slug: "maison-lagune",
-    year: "2026",
-    scope: "both",
-    categories: ["web", "design"],
-    name: "Maison Lagune",
-    type: { fr: "Site restaurant · Démo", en: "Restaurant website · Demo" },
-    summary: {
-      fr: "Site de démonstration pour restaurant à Cotonou : carte avec prix en FCFA, pré-commande et réservation envoyées sur WhatsApp, bilingue français / anglais. Établissement fictif.",
-      en: "Demo website for a restaurant in Cotonou: menu with prices in FCFA, pre-orders and table bookings sent through WhatsApp, bilingual French / English. Fictional restaurant.",
-    },
-    description: {
-      fr: "Maison Lagune est un site de démonstration que j'ai conçu et développé pour présenter aux restaurants de Cotonou ce qu'un vrai site peut leur apporter. Le restaurant est fictif, et le site l'indique clairement. On y trouve l'histoire de la maison, les plats signatures, une carte par catégories avec les prix en FCFA, une galerie, un formulaire de réservation et une pré-commande, le tout envoyé directement sur WhatsApp, l'outil que les restaurateurs utilisent déjà au quotidien.",
-      en: "Maison Lagune is a demo website I designed and built to show restaurants in Cotonou what a real website can do for them. The restaurant is fictional, and the site says so clearly. It features the restaurant's story, signature dishes, a menu by category with prices in FCFA, a gallery, a booking form and pre-orders, all sent straight to WhatsApp, the tool restaurant owners already use every day.",
-    },
-    role: {
-      fr: "Designer UI/UX · Développeur front-end React",
-      en: "UI/UX Designer · React Front-end Developer",
-    },
-    duration: { fr: "Démo · 2026", en: "Demo · 2026" },
-    problem: {
-      fr: "Beaucoup de restaurants de Cotonou n'ont qu'une page Facebook ou un numéro de téléphone. Un client qui veut voir la carte, connaître les prix ou réserver une table doit appeler et attendre une réponse, et le restaurant perd des réservations aux heures de pointe.",
-      en: "Many restaurants in Cotonou only have a Facebook page or a phone number. A customer who wants to see the menu, check prices or book a table has to call and wait for an answer, and the restaurant loses bookings at peak times.",
-    },
-    solution: {
-      fr: "Un site élégant, rapide et adapté au mobile : carte par catégories avec les prix en FCFA, panier de pré-commande, formulaire de réservation (date, heure, nombre de personnes, occasion), statut ouvert / fermé en temps réel et horaires. Chaque demande arrive déjà rédigée sur le WhatsApp du restaurant, sans application à installer ni abonnement.",
-      en: "An elegant, fast, mobile-friendly website: a menu by category with prices in FCFA, a pre-order basket, a booking form (date, time, party size, occasion), real-time open / closed status and opening hours. Each request lands pre-written in the restaurant's WhatsApp, with no app to install and no subscription.",
-    },
-    tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "WhatsApp"],
-    links: [
-      {
-        label: { fr: "Voir la démo", en: "View the demo" },
-        href: "https://maison-lagune-cotonou.netlify.app/",
-        type: "demo",
-      },
-    ],
-    screens: [
-      { name: "maison-lagune-1", label: { fr: "Accueil", en: "Home" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
-      { name: "maison-lagune-2", label: { fr: "La carte et la pré-commande", en: "Menu and pre-order" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
-      { name: "maison-lagune-3", label: { fr: "Réservation par WhatsApp", en: "WhatsApp booking" }, frame: "web", chromeLabel: "maison-lagune-cotonou.netlify.app" },
-    ],
-    insights: [
-      {
-        title: { fr: "WhatsApp comme caisse d'arrivée", en: "WhatsApp as the front desk" },
-        detail: {
-          fr: "Plutôt qu'un back-office que le restaurateur n'ouvrira jamais, chaque réservation et chaque pré-commande arrive déjà rédigée sur WhatsApp. Le restaurant répond comme d'habitude, mais avec toutes les informations dès le premier message.",
-          en: "Instead of a back-office the owner would never open, every booking and pre-order arrives pre-written in WhatsApp. The restaurant replies as usual, but with all the details from the very first message.",
-        },
-      },
-      {
-        title: { fr: "Les prix, sans détour", en: "Prices, upfront" },
-        detail: {
-          fr: "Afficher la carte avec les prix en FCFA répond à la première question des clients avant même qu'ils appellent, et rassure ceux qui découvrent le lieu.",
-          en: "Showing the menu with prices in FCFA answers customers' first question before they even call, and reassures those discovering the place.",
-        },
-      },
-      {
-        title: { fr: "Une démo honnête", en: "An honest demo" },
-        detail: {
-          fr: "Le bandeau « Démo · restaurant fictif » et le bouton « Je veux le même » transforment la démonstration en outil de prospection, sans jamais faire passer un établissement inventé pour un vrai.",
-          en: "The \"Demo · fictional restaurant\" banner and the \"I want the same\" button turn the demo into a prospecting tool, without ever passing off an invented venue as a real one.",
-        },
-      },
-    ],
-  },
-  // ── Lagune Habitat (démo) ──────────────────────────────────────────────
-  {
-    slug: "lagune-habitat",
-    year: "2026",
-    scope: "both",
-    categories: ["web", "design"],
-    name: "Lagune Habitat",
-    type: { fr: "Site agence immobilière · Démo", en: "Real estate agency website · Demo" },
-    summary: {
-      fr: "Site de démonstration pour agence immobilière à Cotonou : recherche de biens par quartier, budget et nombre de chambres, fiches avec prix en FCFA et demandes de visite sur WhatsApp. Agence fictive.",
-      en: "Demo website for a real estate agency in Cotonou: property search by neighbourhood, budget and bedrooms, listings with prices in FCFA and visit requests through WhatsApp. Fictional agency.",
-    },
-    description: {
-      fr: "Lagune Habitat est un site de démonstration que j'ai conçu et développé pour les agences immobilières de Cotonou. L'agence est fictive, et le site l'indique clairement. Il présente la vente, la location et les résidences meublées, avec une recherche par quartier (Haie Vive, Les Cocotiers, Fidjrossè, Abomey-Calavi, Cadjèhoun), des fiches de biens détaillées, un espace pour les propriétaires qui veulent confier leur bien, une FAQ et des demandes de visite envoyées sur WhatsApp. Bilingue français / anglais.",
-      en: "Lagune Habitat is a demo website I designed and built for real estate agencies in Cotonou. The agency is fictional, and the site says so clearly. It covers sales, rentals and furnished homes, with search by neighbourhood (Haie Vive, Les Cocotiers, Fidjrossè, Abomey-Calavi, Cadjèhoun), detailed property listings, a section for owners who want to list their property, an FAQ and visit requests sent through WhatsApp. Bilingual French / English.",
-    },
-    role: {
-      fr: "Designer UI/UX · Développeur front-end React",
-      en: "UI/UX Designer · React Front-end Developer",
-    },
-    duration: { fr: "Démo · 2026", en: "Demo · 2026" },
-    problem: {
-      fr: "À Cotonou, les biens immobiliers circulent surtout dans des groupes WhatsApp et Facebook : photos éparpillées, prix absents, annonces déjà louées. Les clients perdent du temps, et les agences reçoivent des appels de personnes qui ne correspondent pas au bien.",
-      en: "In Cotonou, properties mostly circulate in WhatsApp and Facebook groups: scattered photos, missing prices, listings already rented. Clients waste time, and agencies get calls from people who aren't a fit for the property.",
-    },
-    solution: {
-      fr: "Un catalogue clair et adapté au mobile : recherche par type (louer, acheter, meublé), quartier, budget et nombre de chambres, fiches avec prix en FCFA, surface et étiquettes (nouveau, baisse de prix), favoris, parcours en trois étapes et formulaire pour les propriétaires. Chaque demande de visite part sur WhatsApp avec la référence du bien, pour que l'agence ne reçoive que des demandes qualifiées.",
-      en: "A clear, mobile-friendly catalogue: search by type (rent, buy, furnished), neighbourhood, budget and bedrooms, listings with prices in FCFA, floor area and labels (new, price drop), favourites, a three-step journey and a form for owners. Each visit request goes to WhatsApp with the property reference, so the agency only gets qualified enquiries.",
-    },
-    tags: ["React", "Vite", "Tailwind CSS", "WhatsApp"],
-    links: [
-      {
-        label: { fr: "Voir la démo", en: "View the demo" },
-        href: "https://lagune-habitat-cotonou.netlify.app/",
-        type: "demo",
-      },
-    ],
-    screens: [
-      { name: "lagune-habitat-1", label: { fr: "Accueil et recherche", en: "Home and search" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
-      { name: "lagune-habitat-2", label: { fr: "Sélection de biens", en: "Featured properties" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
-      { name: "lagune-habitat-3", label: { fr: "Recherche par quartier", en: "Search by neighbourhood" }, frame: "web", chromeLabel: "lagune-habitat-cotonou.netlify.app" },
-    ],
-    insights: [
-      {
-        title: { fr: "Le quartier d'abord", en: "Neighbourhood first" },
-        detail: {
-          fr: "À Cotonou, on cherche d'abord un quartier, ensuite un bien. Commencer la recherche par Haie Vive, Fidjrossè ou Les Cocotiers colle à la façon dont les clients pensent vraiment.",
-          en: "In Cotonou, people look for a neighbourhood first and a property second. Starting the search with Haie Vive, Fidjrossè or Les Cocotiers matches how clients actually think.",
-        },
-      },
-      {
-        title: { fr: "Des demandes qualifiées", en: "Qualified enquiries" },
-        detail: {
-          fr: "La demande de visite part sur WhatsApp avec la référence du bien. L'agent sait immédiatement de quel bien il s'agit, sans échange de captures d'écran.",
-          en: "The visit request goes to WhatsApp with the property reference. The agent knows straight away which property it is, with no back-and-forth screenshots.",
-        },
-      },
-      {
-        title: { fr: "Aucun faux avis", en: "No fake reviews" },
-        detail: {
-          fr: "L'espace avis explique qu'il affichera les avis Google vérifiés de l'agence réelle. La démo n'invente aucun témoignage : la confiance commence par l'honnêteté.",
-          en: "The reviews section explains that it will show the real agency's verified Google reviews. The demo invents no testimonials: trust starts with honesty.",
         },
       },
     ],
