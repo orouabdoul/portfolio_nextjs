@@ -88,8 +88,34 @@ export default function HeroSection() {
             </a>
           </motion.div>
 
+          {/* Des preuves réelles : un client, une app publiée */}
+          <motion.div {...enter(0.32)} className="mt-9 max-w-[32rem] border-l-2 border-accent/60 pl-4">
+            <blockquote className="font-['Manrope'] text-[15px] leading-relaxed text-fg-soft">
+              « Working with Amadou was the easiest part of launching my app. »
+            </blockquote>
+            <p className="mt-1.5 font-['Manrope'] text-sm text-subtle">
+              Omar Faruk, client
+            </p>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.cositbenin2021.my_monto_mobile_garage&hl=fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 font-['Manrope'] text-sm font-medium text-fg underline-offset-4 hover:text-accent-hi hover:underline"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z" />
+                <path fill="#FBBC04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.8 2.2c1 .6 1 1.8 0 2.4z" />
+                <path fill="#4285F4" d="M16.8 8.6 13.4 12 3.6 1.8c.3-.1.7-.1 1 .1z" />
+                <path fill="#EA4335" d="M4.6 22.1c-.3.2-.7.2-1 .1L13.4 12l3.4 3.4z" />
+              </svg>
+              {isEnglish
+                ? "I built the Flutter interface of MyMonto, live on Google Play"
+                : "J'ai développé l'interface Flutter de MyMonto, disponible sur Google Play"}
+            </a>
+          </motion.div>
+
           {/* Une vraie personne, joignable */}
-          <motion.div {...enter(0.35)} className="mt-9 flex items-center gap-3.5">
+          <motion.div {...enter(0.38)} className="mt-8 flex items-center gap-3.5">
             <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-surface-2">
               <Image
                 src="/amadou-hero.webp"

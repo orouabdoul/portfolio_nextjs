@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora, Manrope, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import BackToTop from "@/components/BackToTop";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -93,6 +94,7 @@ export default function RootLayout({
         <LanguageProvider>
           {children}
           <BackToTop />
+          <FloatingWhatsApp />
         </LanguageProvider>
         <Analytics />
       </body>
