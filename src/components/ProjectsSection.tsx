@@ -90,7 +90,7 @@ export default function ProjectsSection() {
         {/* Header + filters */}
         <FadeInView>
           <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-accent-hi">
-            {locale === "en" ? "02 — Selected work" : "02 — Réalisations"}
+            {locale === "en" ? "01 — Selected work" : "01 — Réalisations"}
           </p>
           <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="max-w-2xl font-['Sora'] text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl lg:text-5xl">

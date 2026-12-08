@@ -46,8 +46,8 @@ function WhatsAppIcon() {
 
 const navLinks = [
   { label: { fr: "Accueil",      en: "Home"         }, href: "#accueil"     },
-  { label: { fr: "À propos",     en: "About"        }, href: "#a-propos"    },
   { label: { fr: "Réalisations", en: "Work"         }, href: "#realisations"},
+  { label: { fr: "À propos",     en: "About"        }, href: "#a-propos"    },
   { label: { fr: "Expertises",   en: "Expertise"    }, href: "#expertises"  },
   { label: { fr: "Services",     en: "Services"     }, href: "#services"    },
   { label: { fr: "Témoignages",  en: "Testimonials" }, href: "#temoignages" },

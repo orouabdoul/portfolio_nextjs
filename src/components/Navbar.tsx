@@ -8,8 +8,8 @@ import BrandMark from "@/components/BrandMark";
 
 const navLinks: { id: string; label: Record<Language, string> }[] = [
   { id: "accueil", label: { fr: "Accueil", en: "Home" } },
-  { id: "a-propos", label: { fr: "À propos", en: "About" } },
   { id: "realisations", label: { fr: "Réalisations", en: "Work" } },
+  { id: "a-propos", label: { fr: "À propos", en: "About" } },
   { id: "expertises", label: { fr: "Expertises", en: "Expertise" } },
   { id: "services", label: { fr: "Services", en: "Services" } },
   { id: "temoignages", label: { fr: "Témoignages", en: "Testimonials" } },

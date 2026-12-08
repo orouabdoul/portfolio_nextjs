@@ -81,7 +81,7 @@ export default function AboutSection() {
 
           <FadeInView>
             <p className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-widest text-accent-hi">
-              {isEnglish ? "01 — About" : "01 — À propos"}
+              {isEnglish ? "02 — About" : "02 — À propos"}
             </p>
           </FadeInView>
 
@@ -165,10 +165,10 @@ export default function AboutSection() {
           {/* CTA — toujours en dernier */}
           <FadeInView delay={0.46}>
             <a
-              href="#realisations"
+              href="#contact"
               className="mt-8 inline-flex w-fit items-center gap-2.5 rounded-full bg-blue-600 px-6 py-3.5 font-['Sora'] text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-500 hover:shadow-[0_0_24px_rgba(37,99,235,0.4)]"
             >
-              {isEnglish ? "See my work" : "Voir mes projets"}
+              {isEnglish ? "Let's talk about your project" : "Parlons de votre projet"}
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

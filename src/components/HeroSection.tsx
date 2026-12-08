@@ -2,12 +2,27 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const EMAIL = "orouabdoulayeissiaka@gmail.com";
 const PHONE_DISPLAY = "+229 01 59 00 08 92";
 const WHATSAPP_URL = "https://wa.me/2290159000892";
+/** Lien WhatsApp avec un premier message déjà écrit : le visiteur n'a plus qu'à décrire son projet. */
+const whatsappWithText = (english: boolean) =>
+  `${WHATSAPP_URL}?text=${encodeURIComponent(
+    english
+      ? "Hello Amadou, I saw your portfolio. I have a project: "
+      : "Bonjour Amadou, j'ai vu votre portfolio. J'ai un projet : ",
+  )}`;
+
+/** Trois projets mis en avant dès l'arrivée, pour donner envie d'aller plus loin. */
+const FEATURED = [
+  { slug: "autovista-motors", name: "AutoVista Motors", image: "/og/autovista-motors.jpg", tag: { fr: "Site web · Next.js", en: "Website · Next.js" } },
+  { slug: "minizon", name: "MINIZON", image: "/og/minizon.jpg", tag: { fr: "App mobile · Flutter", en: "Mobile app · Flutter" } },
+  { slug: "dorofaba", name: "DoroFaba", image: "/og/dorofaba.jpg", tag: { fr: "App web de gestion", en: "Business web app" } },
+] as const;
 const LINKEDIN_URL = "https://www.linkedin.com/in/amadou-fullstack-mobile";
 
 const ROLES = {
@@ -132,8 +147,8 @@ export default function HeroSection() {
 
           <motion.p {...fadeUp(0.36)} className="mt-6 max-w-xl font-['Manrope'] text-base leading-[1.6] text-muted">
             {isEnglish
-              ? "I design and build complete mobile apps — from the Figma mockup to the published app, with their Laravel API and admin panel."
-              : "Je conçois et développe des applications mobiles complètes — de la maquette Figma à l'application publiée, avec leur API Laravel et leur back-office."}
+              ? "I design and build complete mobile apps and websites — from the Figma mockup to launch, with their Laravel API and admin panel."
+              : "Je conçois et développe des applications mobiles et des sites web complets — de la maquette Figma à la mise en ligne, avec leur API Laravel et leur back-office."}
           </motion.p>
 
           <motion.div {...fadeUp(0.44)} className="mt-8 flex flex-wrap items-center gap-3">
@@ -153,7 +168,7 @@ export default function HeroSection() {
               {isEnglish ? "Contact me" : "Me contacter"}
             </a>
             <a
-              href={WHATSAPP_URL}
+              href={whatsappWithText(isEnglish)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-2.5 font-['Sora'] text-sm font-medium text-white transition-transform duration-200 hover:-translate-y-0.5"
@@ -181,7 +196,7 @@ export default function HeroSection() {
               <DownloadIcon />
               {isEnglish ? "Download my CV" : "Télécharger mon CV"}
             </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-hi">
+            <a href={whatsappWithText(isEnglish)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-hi">
               <span className="text-accent-hi"><PhoneIcon /></span>
               {PHONE_DISPLAY}
             </a>
@@ -193,6 +208,35 @@ export default function HeroSection() {
               <span className="text-accent-hi"><PinIcon /></span>
               Cotonou, {isEnglish ? "Benin" : "Bénin"}
             </span>
+          </motion.div>
+
+          <motion.div {...fadeUp(0.6)} className="mt-10 max-w-xl">
+            <p className="mb-3 font-['JetBrains_Mono'] text-[11px] uppercase tracking-widest text-subtle">
+              {isEnglish ? "Recent projects" : "Projets récents"}
+            </p>
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              {FEATURED.map((project) => (
+                <Link
+                  key={project.slug}
+                  href={`/realisations/${project.slug}`}
+                  className="group overflow-hidden rounded-lg border border-line bg-surface/70 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent-hi/50 hover:shadow-[0_12px_30px_-16px_rgba(59,130,246,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                >
+                  <div className="relative aspect-[1200/630] overflow-hidden border-b border-line bg-surface-2">
+                    <Image
+                      src={project.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 639px) 30vw, 190px"
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="px-2 py-1.5 sm:px-2.5 sm:py-2">
+                    <p className="truncate font-['Sora'] text-[11px] font-semibold text-fg sm:text-xs">{project.name}</p>
+                    <p className="truncate font-['Manrope'] text-[10px] text-subtle sm:text-[11px]">{project.tag[isEnglish ? "en" : "fr"]}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </motion.div>
         </div>
 

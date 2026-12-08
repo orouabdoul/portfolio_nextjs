@@ -25,8 +25,8 @@ export default function Home() {
           <HeroSection />
         </div>
         <MarqueeStrip />
-        <AboutSection />
         <ProjectsSection />
+        <AboutSection />
         <ExpertisesSection />
         <TechStackSection />
         <ServicesSection />
