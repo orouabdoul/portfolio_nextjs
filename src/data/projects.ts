@@ -402,6 +402,73 @@ export const projects: Project[] = [
       },
     ],
   },
+  // ── AutoVista Motors (démo) ────────────────────────────────────────────
+  {
+    slug: "autovista-motors",
+    year: "2026",
+    scope: "both",
+    categories: ["web", "design"],
+    name: "AutoVista Motors",
+    type: { fr: "Site concession automobile · Démo", en: "Car dealership website · Demo" },
+    summary: {
+      fr: "Site de démonstration pour concession automobile : catalogue avec filtres combinables, comparateur, favoris, simulateur de financement et demande d'essai par WhatsApp, prix en FCFA. Concession fictive.",
+      en: "Demo website for a car dealership: catalogue with combinable filters, comparator, favourites, financing simulator and test-drive requests through WhatsApp, prices in FCFA. Fictional dealership.",
+    },
+    description: {
+      fr: "AutoVista Motors est un site de démonstration que j'ai conçu et développé pour montrer aux concessionnaires et vendeurs de véhicules ce qu'un vrai site peut leur apporter. La concession est fictive, et le site l'indique clairement. On y trouve un catalogue de véhicules neufs et d'occasion avec des filtres combinables (état, carrosserie, marque, modèle, prix, année…), une fiche détaillée par véhicule avec galerie, caractéristiques techniques et simulateur de mensualité, un comparateur, des favoris et des demandes d'essai ou de contact envoyées sur WhatsApp.",
+      en: "AutoVista Motors is a demo website I designed and built to show car dealers and vehicle sellers what a real website can do for them. The dealership is fictional, and the site says so clearly. It features a catalogue of new and used vehicles with combinable filters (condition, body type, make, model, price, year…), a detailed page for each vehicle with a gallery, technical specs and a monthly-payment simulator, a comparator, favourites, and test-drive or contact requests sent through WhatsApp.",
+    },
+    role: {
+      fr: "Designer UI/UX · Développeur front-end Next.js",
+      en: "UI/UX Designer · Next.js Front-end Developer",
+    },
+    duration: { fr: "Démo · 2026", en: "Demo · 2026" },
+    problem: {
+      fr: "Beaucoup de vendeurs de véhicules publient leurs annonces sur Facebook ou WhatsApp : photos éparpillées, prix « en inbox », caractéristiques incomplètes. Le client pose les mêmes questions à chaque fois et compare difficilement deux véhicules avant de se déplacer.",
+      en: "Many vehicle sellers post their listings on Facebook or WhatsApp: scattered photos, prices \"in the inbox\", incomplete specs. Customers ask the same questions every time and struggle to compare two vehicles before making the trip.",
+    },
+    solution: {
+      fr: "Un catalogue rapide et adapté au mobile où chaque véhicule a son prix affiché, son kilométrage, ses équipements et sa fiche technique. Les filtres se combinent et restent dans l'URL, donc une recherche se partage par simple lien. Le client compare jusqu'à trois véhicules, garde ses favoris, simule sa mensualité, puis envoie une demande d'essai qui arrive déjà rédigée sur le WhatsApp de la concession.",
+      en: "A fast, mobile-friendly catalogue where every vehicle shows its price, mileage, equipment and technical sheet. Filters combine and stay in the URL, so a search can be shared with a simple link. Customers compare up to three vehicles, keep favourites, simulate their monthly payment, then send a test-drive request that lands pre-written in the dealership's WhatsApp.",
+    },
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "WhatsApp"],
+    links: [
+      {
+        label: { fr: "Voir la démo", en: "View the demo" },
+        href: "https://autovista-motors.vercel.app/",
+        type: "demo",
+      },
+    ],
+    screens: [
+      { name: "autovista-1", label: { fr: "Accueil et recherche rapide", en: "Home and quick search" }, frame: "web", chromeLabel: "autovista-motors.vercel.app" },
+      { name: "autovista-2", label: { fr: "Catalogue et filtres combinables", en: "Catalogue and combinable filters" }, frame: "web", chromeLabel: "autovista-motors.vercel.app/vehicules" },
+      { name: "autovista-3", label: { fr: "Fiche véhicule et demande d'essai", en: "Vehicle page and test-drive request" }, frame: "web", chromeLabel: "autovista-motors.vercel.app/vehicules" },
+      { name: "autovista-4", label: { fr: "Simulateur de financement", en: "Financing simulator" }, frame: "web", chromeLabel: "autovista-motors.vercel.app/vehicules" },
+    ],
+    insights: [
+      {
+        title: { fr: "Une recherche qui se partage", en: "A search you can share" },
+        detail: {
+          fr: "Les filtres sont enregistrés dans l'URL : un vendeur peut envoyer à son client le lien « SUV automatiques à moins de 20 millions » et le client tombe directement sur la bonne sélection.",
+          en: "Filters are stored in the URL: a seller can send a customer the link \"automatic SUVs under 20 million\" and the customer lands right on that selection.",
+        },
+      },
+      {
+        title: { fr: "Aider à décider, pas seulement à regarder", en: "Help people decide, not just browse" },
+        detail: {
+          fr: "Comparateur, favoris et simulateur de mensualité répondent aux questions que le client pose d'habitude au téléphone. Quand il écrit sur WhatsApp, il sait déjà ce qu'il veut essayer.",
+          en: "The comparator, favourites and payment simulator answer the questions customers usually ask on the phone. By the time they message on WhatsApp, they already know what they want to test-drive.",
+        },
+      },
+      {
+        title: { fr: "Une démo honnête", en: "An honest demo" },
+        detail: {
+          fr: "Chaque annonce est signalée comme fictive, les données non confirmées sont marquées « Non renseigné » plutôt qu'estimées, et une carte discrète indique qui a créé le site. La démonstration devient un outil de prospection sans tromper personne.",
+          en: "Every listing is marked as fictional, unconfirmed data is shown as \"Not provided\" rather than guessed, and a discreet card says who built the site. The demo becomes a prospecting tool without misleading anyone.",
+        },
+      },
+    ],
+  },
   // ── Maison Lagune (démo) ───────────────────────────────────────────────
   {
     slug: "maison-lagune",

@@ -99,6 +99,10 @@ export type PortfolioScreenName =
   | "salesium-6"
   | "salesium-7"
   | "salesium-8"
+  | "autovista-1"
+  | "autovista-2"
+  | "autovista-3"
+  | "autovista-4"
   | "maison-lagune-1"
   | "maison-lagune-2"
   | "maison-lagune-3"
@@ -178,6 +182,22 @@ const screens: Record<
   "devlink-africa-developpeurs": {
     src: "/screens/content/devlink-africa-developpeurs.png",
     background: "bg-[#0f172a]",
+  },
+  "autovista-1": {
+    src: "/screens/content/autovista-1.jpg",
+    background: "bg-[#141414]",
+  },
+  "autovista-2": {
+    src: "/screens/content/autovista-2.jpg",
+    background: "bg-[#f3f1ec]",
+  },
+  "autovista-3": {
+    src: "/screens/content/autovista-3.jpg",
+    background: "bg-[#f3f1ec]",
+  },
+  "autovista-4": {
+    src: "/screens/content/autovista-4.jpg",
+    background: "bg-[#f3f1ec]",
   },
   "maison-lagune-1": {
     src: "/screens/content/maison-lagune-1.jpg",
