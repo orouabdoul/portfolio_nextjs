@@ -1,47 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer portfolio — Next.js · React · TypeScript
 
-## Getting Started
+Source code of my bilingual portfolio, live at **[amadouissiaka.vercel.app](https://amadouissiaka.vercel.app)**.
 
-First, run the development server:
+<p align="center">
+  <a href="https://amadouissiaka.vercel.app"><img src="https://amadouissiaka.vercel.app/opengraph-image.png" width="720" alt="Portfolio preview" /></a>
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Bilingual, French and English**, switchable on every page without reloading
+- **Dark and light themes**
+- **Case-study pages** for each project (`/realisations/[slug]`): problem, solution, role, architecture and screens, generated from one typed data file
+- **Client testimonials** submitted through a form and stored in Firebase Firestore. Security rules check every field (length, consent) and block any edit or deletion from the site; Firebase App Check (reCAPTCHA v3) protects the form from bots
+- **SEO and sharing**: Open Graph and Twitter images, per-page metadata
+- Services, method, tech stack, FAQ and contact sections, with Framer Motion animations
+- Vercel Analytics
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js (App Router) · React · TypeScript |
+| Styling | Tailwind CSS · Framer Motion |
+| Data | Firebase Firestore (testimonials) · App Check |
+| Hosting | Vercel |
+
+## Project structure
+
+```
+src/
+  app/                    pages, layout, Open Graph images
+  app/realisations/[slug] project case-study pages
+  components/             page sections (Hero, Projects, Testimonials, Contact…)
+  data/projects.ts        all projects, in French and English
+  data/testimonials.ts    testimonials shown on the site
+  lib/firebase.ts         Firebase setup
+firestore.rules           validation rules for submitted testimonials
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local   # add your own Firebase keys
+npm run dev
+```
 
-## Testimonials (Firebase)
+Then open http://localhost:3000.
 
-The testimonial form writes to the `testimonials` collection in Cloud Firestore with `status: "pending"`. Reviews are moderated: to publish one, open it in the Firebase console and change its `status` field to `published`. It then appears in the section in real time. No sample or fabricated reviews are included.
+## About me
 
-1. Create a Firebase project, register a web app, and enable Cloud Firestore.
-2. Copy `.env.example` to `.env.local` and fill in the Firebase Web App API key, project ID, and app ID. These client configuration values are public; do not put private service-account credentials in `NEXT_PUBLIC_` variables.
-3. Deploy the Firestore rules and index in `firestore.rules` and `firestore.indexes.json` using the Firebase CLI (`firebase use --add`, then `firebase deploy --only firestore`), or paste the rules in the Firebase console and create the composite index (`status` ascending, `createdAt` descending).
-4. For public submissions, register reCAPTCHA v3 in Firebase App Check and set `NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY`. Monitor App Check traffic, then enable enforcement for Cloud Firestore in the Firebase console.
-
-Restart the development server after changing `.env.local`. Set the same `NEXT_PUBLIC_` values in the production build environment. The Firestore rules only accept new reviews as `pending`, restrict review fields and prohibit public edits and deletions; App Check should be enabled before launch to reduce automated abuse.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Mobile & backend developer based in Cotonou, Benin: Flutter, React Native, Laravel. [LinkedIn](https://www.linkedin.com/in/amadou-fullstack-mobile) · [Portfolio](https://amadouissiaka.vercel.app)
