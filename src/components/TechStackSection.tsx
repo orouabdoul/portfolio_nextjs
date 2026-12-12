@@ -55,7 +55,7 @@ export default function TechStackSection() {
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 sm:gap-10 relative">
         <FadeUp visibleBeforeInView>
           <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-accent-hi">
-            {locale === "en" ? "04 — Tools" : "04 — Outils"}
+            {locale === "en" ? "05 — Tools" : "05 — Outils"}
           </p>
           <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="max-w-2xl font-['Sora'] text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl lg:text-5xl">

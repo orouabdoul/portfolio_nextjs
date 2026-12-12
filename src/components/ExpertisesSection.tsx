@@ -74,7 +74,7 @@ export default function ExpertisesSection() {
         {/* Header */}
         <FadeInView>
           <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-accent-hi">
-            {locale === "en" ? "03 — Expertise" : "03 — Expertises"}
+            {locale === "en" ? "04 — Expertise" : "04 — Expertises"}
           </p>
           <h2 className="mt-5 max-w-2xl font-['Sora'] text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl lg:text-5xl">
             {locale === "en"

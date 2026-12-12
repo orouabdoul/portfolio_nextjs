@@ -254,7 +254,7 @@ export default function TestimonialsSection() {
         role: String(data.get("role") ?? "").trim(),
         message: String(data.get("message") ?? "").trim(),
         consent: data.get("consent") === "on",
-        // Published immediately. To hide a review, set its status to "hidden" in the Firebase console.
+        // Published immediately; set the status to "hidden" in the Firebase console to hide a review.
         status: "published",
         createdAt: serverTimestamp(),
         lang: language,
@@ -325,7 +325,7 @@ export default function TestimonialsSection() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-accent-hi">
-            {isEnglish ? "06 — Testimonials" : "06 — Témoignages"}
+            {isEnglish ? "02 — Testimonials" : "02 — Témoignages"}
           </p>
           <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="max-w-2xl font-['Sora'] text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl lg:text-5xl">

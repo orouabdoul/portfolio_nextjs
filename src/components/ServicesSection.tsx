@@ -267,12 +267,12 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="w-full border-t border-line bg-bg px-5 py-16 sm:px-8 md:py-20 lg:px-20 lg:py-24"
+      className="w-full border-t border-line bg-bg px-5 py-16 sm:px-8 md:py-20 lg:px-20 lg:py-20"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 sm:gap-12">
         <FadeInView>
           <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-accent-hi">
-            {isEnglish ? "05 — Services" : "05 — Services"}
+            {isEnglish ? "06 — Services" : "06 — Services"}
           </p>
           <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="max-w-2xl font-['Sora'] text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl lg:text-5xl">

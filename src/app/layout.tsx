@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { MotionConfig } from "framer-motion";
 import { Sora, Manrope, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import BackToTop from "@/components/BackToTop";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -30,8 +32,6 @@ const jetbrainsMono = JetBrains_Mono({
 const title = "Amadou Issiaka — Développeur Mobile & Backend · Flutter, React Native, Laravel";
 const description =
   "Je conçois et développe des applications mobiles (Flutter, React Native), leurs API Laravel et leurs back-offices Vue 3 pour les entrepreneurs et PME — de la maquette Figma à la mise en ligne.";
-const url = "https://amadouissiaka.vercel.app";
-
 export const metadata: Metadata = {
   title,
   description,
@@ -51,14 +51,15 @@ export const metadata: Metadata = {
     "Amadou Issiaka",
   ],
   authors: [{ name: "Amadou Issiaka Abdoulaye" }],
-  metadataBase: new URL(url),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
     type: "website",
     locale: "fr_FR",
     siteName: "Amadou Issiaka — Portfolio",
-    url,
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
@@ -91,11 +92,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-bg">
-        <LanguageProvider>
-          {children}
-          <BackToTop />
-          <FloatingWhatsApp />
-        </LanguageProvider>
+        <MotionConfig reducedMotion="user">
+          <LanguageProvider>
+            {children}
+            <BackToTop />
+            <FloatingWhatsApp />
+          </LanguageProvider>
+        </MotionConfig>
         <Analytics />
       </body>
     </html>

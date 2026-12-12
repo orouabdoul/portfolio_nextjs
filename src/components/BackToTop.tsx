@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const RADIUS = 22;
@@ -9,6 +10,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 /** Bouton flottant « Remonter en haut » avec un anneau de progression de lecture. */
 export default function BackToTop() {
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -33,7 +35,7 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })}
       aria-label={label}
       title={label}
       className={`fixed bottom-[84px] right-[22px] z-40 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-bg/90 shadow-[0_10px_30px_rgba(0,0,0,0.35)] ring-1 ring-line backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:bottom-[96px] sm:right-[30px] ${

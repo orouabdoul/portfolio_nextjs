@@ -11,8 +11,9 @@ Source code of my bilingual portfolio, live at **[amadouissiaka.vercel.app](http
 - **Bilingual, French and English**, switchable on every page without reloading
 - **Dark and light themes**
 - **Case-study pages** for each project (`/realisations/[slug]`): problem, solution, role, architecture and screens, generated from one typed data file
-- **Client testimonials** submitted through a form and stored in Firebase Firestore. Security rules check every field (length, consent) and block any edit or deletion from the site; Firebase App Check (reCAPTCHA v3) protects the form from bots
+- **Client testimonials** submitted through a form and published immediately in Firebase Firestore. Security rules check every field (length, consent) and block any edit or deletion from the site; Firebase App Check (reCAPTCHA v3) protects the form from bots
 - **SEO and sharing**: Open Graph and Twitter images, per-page metadata
+- **Contact brief** delivered server-side to the portfolio email via Gmail SMTP. Configure `GMAIL_SMTP_USER` and `GMAIL_SMTP_APP_PASSWORD` in `.env.local` and the hosting environment; use a Google app password, not your account password
 - Services, method, tech stack, FAQ and contact sections, with Framer Motion animations
 - Vercel Analytics
 

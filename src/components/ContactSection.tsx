@@ -3,22 +3,12 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/LanguageProvider";
+import { CONTACT_EMAIL, type ContactBrief } from "@/lib/contact";
 
-const EMAIL = "orouabdoulayeissiaka@gmail.com";
 const WHATSAPP_NUMBER = "2290159000892";
 const ease = [0.22, 1, 0.36, 1] as const;
 
-type Brief = {
-  projectType: string;
-  stage: string;
-  timeline: string;
-  budget: string;
-  name: string;
-  email: string;
-  message: string;
-};
-
-const EMPTY_BRIEF: Brief = {
+const EMPTY_BRIEF: ContactBrief = {
   projectType: "",
   stage: "",
   timeline: "",
@@ -67,7 +57,9 @@ export default function ContactSection() {
   const { language } = useLanguage();
   const isEnglish = language === "en";
   const [step, setStep] = useState(1);
-  const [brief, setBrief] = useState<Brief>(EMPTY_BRIEF);
+  const [brief, setBrief] = useState<ContactBrief>(EMPTY_BRIEF);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<"success" | "error" | null>(null);
 
   const projectTypes = isEnglish
     ? ["Mobile app", "Website", "Digital product", "UX/UI design"]
@@ -82,36 +74,39 @@ export default function ContactSection() {
     ? ["Under $100", "$100–$500", "$500–$1,000", "$1,000–$2,000", "Over $2,000", "To be discussed"]
     : ["Moins de 65 000 FCFA", "65 000 – 330 000 FCFA", "330 000 – 655 000 FCFA", "655 000 – 1 310 000 FCFA", "Plus de 1 310 000 FCFA", "À définir"];
 
-  function updateBrief(field: keyof Brief, value: string) {
+  function updateBrief(field: keyof ContactBrief, value: string) {
     setBrief((current) => ({ ...current, [field]: value }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setIsSubmitting(true);
+    setSubmissionStatus(null);
 
-    const message = isEnglish
-      ? [
-          "Hello Amadou, I would like to discuss a project.",
-          `Project: ${brief.projectType}`,
-          `Stage: ${brief.stage}`,
-          `Timeline: ${brief.timeline}`,
-          `Budget: ${brief.budget}`,
-          `Name: ${brief.name}`,
-          `Email: ${brief.email}`,
-          `Details: ${brief.message}`,
-        ].join("\n")
-      : [
-          "Bonjour Amadou, je souhaite discuter d'un projet.",
-          `Projet : ${brief.projectType}`,
-          `Stade : ${brief.stage}`,
-          `Délai : ${brief.timeline}`,
-          `Budget : ${brief.budget}`,
-          `Nom : ${brief.name}`,
-          `E-mail : ${brief.email}`,
-          `Détails : ${brief.message}`,
-        ].join("\n");
+    const formData = new FormData(event.currentTarget);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...brief,
+          website: String(formData.get("website") ?? ""),
+        }),
+      });
 
-    window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      if (!response.ok) {
+        throw new Error(`Contact request failed with status ${response.status}.`);
+      }
+
+      setBrief(EMPTY_BRIEF);
+      setStep(1);
+      setSubmissionStatus("success");
+    } catch (error) {
+      console.error("Could not send contact brief.", error);
+      setSubmissionStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -145,7 +140,7 @@ export default function ContactSection() {
             href="https://calendly.com/orouabdoulayeissiaka/30min"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex w-fit min-h-[50px] items-center gap-2.5 rounded-full bg-blue-500 px-6 font-['Sora'] text-sm font-semibold text-white shadow-[0_0_28px_rgba(59,130,246,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-400"
+            className="mt-8 inline-flex w-fit min-h-[50px] items-center gap-2.5 rounded-full border border-line-strong bg-surface px-6 font-['Sora'] text-sm font-semibold text-fg-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface-2 hover:text-fg"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <rect x="1.5" y="2.5" width="11" height="10" rx="2" stroke="currentColor" strokeWidth="1.4" />
@@ -157,13 +152,13 @@ export default function ContactSection() {
           {/* Contact alternatives */}
           <div className="mt-8 flex flex-col gap-3">
             <a
-              href={`mailto:${EMAIL}`}
+              href={`mailto:${CONTACT_EMAIL}`}
               className="group inline-flex items-center gap-3 font-['Manrope'] text-sm text-muted transition-colors hover:text-fg"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface transition-colors group-hover:bg-surface-2">
                 <EnvelopeIcon />
               </span>
-              {EMAIL}
+              {CONTACT_EMAIL}
             </a>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}`}
@@ -187,7 +182,7 @@ export default function ContactSection() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] text-accent">
-                {isEnglish ? "A quick project brief" : "Brief intelligent en 3 clics"}
+                {isEnglish ? "Project brief · 3 steps" : "Brief projet · 3 étapes"}
               </p>
               <h3 className="mt-2 font-['Sora'] text-xl font-bold leading-tight text-fg sm:text-2xl">
                 {isEnglish ? "Let's talk about your project." : "Parlons de votre projet."}
@@ -205,7 +200,7 @@ export default function ContactSection() {
             {[1, 2, 3].map((item) => (
               <div key={item} className="flex flex-col gap-1.5">
                 <span className={`h-1 rounded-full transition-colors duration-300 ${item <= step ? "bg-blue-600" : "bg-line-strong"}`} />
-                <span className={`font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider transition-colors duration-300 ${item === step ? "text-accent" : "text-muted"}`}>
+                <span className={`font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-colors duration-300 ${item === step ? "text-accent" : "text-muted"}`}>
                   {isEnglish
                     ? ["Project", "Plan", "Contact"][item - 1]
                     : ["Projet", "Plan", "Contact"][item - 1]}
@@ -214,7 +209,11 @@ export default function ContactSection() {
             ))}
           </div>
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} aria-busy={isSubmitting}>
+            <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+              <label htmlFor="contact-website">Website</label>
+              <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             {step === 1 && (
               <fieldset className="mt-5">
                 <legend className="font-['Sora'] text-sm font-semibold text-fg">
@@ -231,7 +230,7 @@ export default function ContactSection() {
                         onChange={(event) => updateBrief("projectType", event.target.value)}
                         className="peer sr-only"
                       />
-                      <span className="flex min-h-10 items-center rounded-xl border border-line px-3 py-2 font-['Manrope'] text-xs text-muted transition-colors peer-checked:border-blue-500 peer-checked:bg-accent/10 peer-checked:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500 sm:text-sm">
+                      <span className="flex min-h-11 items-center rounded-xl border border-line px-3 py-2 font-['Manrope'] text-sm text-muted transition-colors peer-checked:border-blue-500 peer-checked:bg-accent/10 peer-checked:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500">
                         {option}
                       </span>
                     </label>
@@ -257,7 +256,7 @@ export default function ContactSection() {
                           onChange={(event) => updateBrief("stage", event.target.value)}
                           className="peer sr-only"
                         />
-                        <span className="inline-flex min-h-9 items-center rounded-full border border-line px-3 py-1.5 font-['Manrope'] text-xs text-muted transition-colors peer-checked:border-blue-500 peer-checked:bg-accent/10 peer-checked:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500">
+                        <span className="inline-flex min-h-10 items-center rounded-full border border-line px-3 py-1.5 font-['Manrope'] text-sm text-muted transition-colors peer-checked:border-blue-500 peer-checked:bg-accent/10 peer-checked:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500">
                           {option}
                         </span>
                       </label>
@@ -279,7 +278,7 @@ export default function ContactSection() {
                           onChange={(event) => updateBrief("timeline", event.target.value)}
                           className="peer sr-only"
                         />
-                        <span className="inline-flex min-h-9 items-center rounded-full border border-line px-3 py-1.5 font-['Manrope'] text-xs text-muted transition-colors peer-checked:border-blue-500 peer-checked:bg-accent/10 peer-checked:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500">
+                        <span className="inline-flex min-h-10 items-center rounded-full border border-line px-3 py-1.5 font-['Manrope'] text-sm text-muted transition-colors peer-checked:border-blue-500 peer-checked:bg-accent/10 peer-checked:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500">
                           {option}
                         </span>
                       </label>
@@ -292,7 +291,7 @@ export default function ContactSection() {
                     required
                     value={brief.budget}
                     onChange={(event) => updateBrief("budget", event.target.value)}
-                    className="h-10 rounded-xl border border-line bg-surface px-3 font-['Manrope'] text-xs font-normal text-fg-soft outline-none focus:border-blue-500"
+                    className="h-11 rounded-xl border border-line bg-surface px-3 font-['Manrope'] text-sm font-normal text-fg-soft outline-none focus:border-blue-500"
                   >
                     <option value="" disabled>
                       {isEnglish ? "Choose a range" : "Choisissez une fourchette"}
@@ -307,7 +306,7 @@ export default function ContactSection() {
 
             {step === 3 && (
               <div className="mt-5 flex flex-col gap-3">
-                <label className="flex flex-col gap-1.5 font-['Sora'] text-xs font-semibold text-fg-soft">
+                <label className="flex flex-col gap-1.5 font-['Sora'] text-sm font-semibold text-fg-soft">
                   {isEnglish ? "A few words about your project" : "Quelques mots sur votre projet"}
                   <textarea
                     required
@@ -317,29 +316,32 @@ export default function ContactSection() {
                     value={brief.message}
                     onChange={(event) => updateBrief("message", event.target.value)}
                     placeholder={isEnglish ? "What would you like to achieve?" : "Quel résultat souhaitez-vous obtenir ?"}
-                    className="resize-y rounded-xl border border-line px-3 py-2.5 font-['Manrope'] text-xs font-normal leading-5 text-fg-soft outline-none placeholder:text-muted focus:border-blue-500"
+                    className="resize-y rounded-xl border border-line px-3 py-2.5 font-['Manrope'] text-sm font-normal leading-6 text-fg-soft outline-none placeholder:text-muted focus:border-blue-500"
                   />
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1.5 font-['Sora'] text-xs font-semibold text-fg-soft">
+                  <label className="flex flex-col gap-1.5 font-['Sora'] text-sm font-semibold text-fg-soft">
                     {isEnglish ? "Your name" : "Votre nom"}
                     <input
                       required
+                      minLength={2}
+                      maxLength={120}
                       autoComplete="name"
                       value={brief.name}
                       onChange={(event) => updateBrief("name", event.target.value)}
-                      className="h-10 rounded-xl border border-line px-3 font-['Manrope'] text-xs font-normal text-fg-soft outline-none focus:border-blue-500"
+                      className="h-11 rounded-xl border border-line px-3 font-['Manrope'] text-sm font-normal text-fg-soft outline-none focus:border-blue-500"
                     />
                   </label>
-                  <label className="flex flex-col gap-1.5 font-['Sora'] text-xs font-semibold text-fg-soft">
+                  <label className="flex flex-col gap-1.5 font-['Sora'] text-sm font-semibold text-fg-soft">
                     {isEnglish ? "Your email" : "Votre e-mail"}
                     <input
                       required
                       type="email"
+                      maxLength={254}
                       autoComplete="email"
                       value={brief.email}
                       onChange={(event) => updateBrief("email", event.target.value)}
-                      className="h-10 rounded-xl border border-line px-3 font-['Manrope'] text-xs font-normal text-fg-soft outline-none focus:border-blue-500"
+                      className="h-11 rounded-xl border border-line px-3 font-['Manrope'] text-sm font-normal text-fg-soft outline-none focus:border-blue-500"
                     />
                   </label>
                 </div>
@@ -351,7 +353,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={() => setStep((current) => current - 1)}
-                  className="min-h-11 rounded-xl border border-line px-4 font-['Sora'] text-xs font-semibold text-fg-soft transition-colors hover:bg-bg"
+                  className="min-h-11 rounded-xl border border-line px-4 font-['Sora'] text-sm font-semibold text-fg-soft transition-colors hover:bg-bg"
                 >
                   {isEnglish ? "Back" : "Retour"}
                 </button>
@@ -365,7 +367,7 @@ export default function ContactSection() {
                       : !brief.stage || !brief.timeline || !brief.budget
                   }
                   onClick={() => setStep((current) => current + 1)}
-                  className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 font-['Sora'] text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 font-['Sora'] text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {isEnglish ? "Continue" : "Continuer"}
                   <span aria-hidden="true">→</span>
@@ -373,18 +375,37 @@ export default function ContactSection() {
               ) : (
                 <button
                   type="submit"
-                  className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 font-['Sora'] text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+                  disabled={isSubmitting}
+                  className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 font-['Sora'] text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"
                 >
-                  {isEnglish ? "Send my brief" : "Envoyer mon brief"}
+                  {isSubmitting
+                    ? isEnglish ? "Sending…" : "Envoi en cours…"
+                    : isEnglish ? "Send my brief" : "Envoyer mon brief"}
                   <span aria-hidden="true">→</span>
                 </button>
               )}
             </div>
-            <p className="mt-2 text-center font-['Manrope'] text-[11px] leading-4 text-subtle">
+            <p className="mt-2 text-center font-['Manrope'] text-xs leading-5 text-subtle">
               {isEnglish
-                ? "WhatsApp will open with your brief ready to send."
-                : "WhatsApp s'ouvrira avec votre brief prêt à envoyer."}
+                ? `Your brief will be emailed to ${CONTACT_EMAIL}.`
+                : `Votre brief sera envoyé à ${CONTACT_EMAIL}.`}
             </p>
+            {submissionStatus && (
+              <p
+                role={submissionStatus === "error" ? "alert" : "status"}
+                className={`mt-3 text-center font-['Manrope'] text-sm ${
+                  submissionStatus === "success" ? "text-emerald-400" : "text-red-400"
+                }`}
+              >
+                {submissionStatus === "success"
+                  ? isEnglish
+                    ? "Your brief has been sent. I will get back to you soon."
+                    : "Votre brief a été envoyé. Je vous répondrai dès que possible."
+                  : isEnglish
+                    ? `The email could not be sent. Please try again or email me at ${CONTACT_EMAIL}.`
+                    : `L'envoi a échoué. Réessayez ou écrivez-moi à ${CONTACT_EMAIL}.`}
+              </p>
+            )}
           </form>
         </FadeInView>
 

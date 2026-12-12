@@ -26,11 +26,11 @@ export default function Home() {
         </div>
         <MarqueeStrip />
         <ProjectsSection />
+        <TestimonialsSection />
         <AboutSection />
         <ExpertisesSection />
         <TechStackSection />
         <ServicesSection />
-        <TestimonialsSection />
         <MethodSection />
         <FaqSection />
         <ContactSection />

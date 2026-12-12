@@ -68,7 +68,7 @@ export default function ProjectsSection() {
     [activeFilter],
   );
 
-  const INITIAL_VISIBLE = 6;
+  const INITIAL_VISIBLE = 4;
   const visible = showAll ? filtered : filtered.slice(0, INITIAL_VISIBLE);
   const hasMore = filtered.length > INITIAL_VISIBLE && !showAll;
 
@@ -80,7 +80,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="realisations"
-      className="relative w-full overflow-hidden border-t border-line bg-bg px-5 py-16 sm:px-8 md:py-20 lg:px-20 lg:py-24"
+      className="relative w-full overflow-hidden border-t border-line bg-bg px-5 py-16 sm:px-8 md:py-20 lg:px-20 lg:py-20"
     >
       <div className="pointer-events-none absolute -right-20 top-20 h-[500px] w-[500px] rounded-full bg-blue-600/8 blur-[120px]" />
       <div className="pointer-events-none absolute -left-10 bottom-20 h-[350px] w-[350px] rounded-full bg-blue-600/5 blur-[90px]" />
@@ -106,6 +106,7 @@ export default function ProjectsSection() {
                     key={filter.key}
                     type="button"
                     onClick={() => handleFilterChange(filter.key)}
+                    aria-pressed={isActive}
                     className={`relative rounded-full px-4 py-2 font-['Sora'] text-sm font-semibold transition-colors duration-200 ${
                       isActive
                         ? "bg-surface text-fg"
@@ -203,11 +204,6 @@ export default function ProjectsSection() {
                           </span>
                           {project.links.some((l) => l.type === "website") ? (locale === "en" ? "Live" : "En ligne") : "Play Store"}
                         </span>
-                      ) : project.links.some((l) => l.type === "demo") ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-bg/80 px-2.5 py-1 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-wider text-amber-500 backdrop-blur-md [.light_&]:text-amber-700">
-                          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                          {locale === "en" ? "Live demo" : "Démo en ligne"}
-                        </span>
                       ) : (
                         <span />
                       )}
@@ -219,7 +215,7 @@ export default function ProjectsSection() {
 
                   {/* Contenu */}
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <p className="font-['Manrope'] text-[13px] font-semibold text-accent-hi">
+                    <p className="font-['Manrope'] text-sm font-semibold text-accent-hi">
                       {project.type[locale]}
                     </p>
                     <div className="mt-1.5 flex items-start justify-between gap-4">
@@ -235,19 +231,19 @@ export default function ProjectsSection() {
                         </svg>
                       </span>
                     </div>
-                    <p className="mt-2.5 line-clamp-3 font-['Manrope'] text-[15px] leading-7 text-muted">
+                    <p className="mt-2.5 line-clamp-3 font-['Manrope'] text-base leading-7 text-muted">
                       {project.summary[locale]}
                     </p>
 
                     {/* Périmètre + technologies */}
                     <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
-                      <span className={`rounded-md border px-2.5 py-1 font-['Sora'] text-[11px] font-semibold ${scopeStyles[project.scope]}`}>
+                      <span className={`rounded-md border px-2.5 py-1 font-['Sora'] text-xs font-semibold ${scopeStyles[project.scope]}`}>
                         {scopeLabels[project.scope][locale]}
                       </span>
                       {project.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border border-line bg-surface-2/70 px-2.5 py-1 font-['JetBrains_Mono'] text-[11px] text-fg-soft"
+                          className="rounded-md border border-line bg-surface-2/70 px-2.5 py-1 font-['JetBrains_Mono'] text-xs text-fg-soft"
                         >
                           {tag}
                         </span>

@@ -6,8 +6,6 @@ import { type ReactNode } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { FlagBJ } from "@/components/Flags";
 
-const techStack = ["Flutter", "GetX", "React Native", "Laravel", "Vue 3", "Figma", "Firebase", "MySQL", "TypeScript"];
-
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function FadeInView({
@@ -81,7 +79,7 @@ export default function AboutSection() {
 
           <FadeInView>
             <p className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-widest text-accent-hi">
-              {isEnglish ? "02 — About" : "02 — À propos"}
+              {isEnglish ? "03 — About" : "03 — À propos"}
             </p>
           </FadeInView>
 
@@ -105,7 +103,7 @@ export default function AboutSection() {
 
           {/* Bio — 1 paragraphe fort */}
           <FadeInView delay={0.2}>
-            <p className="mt-6 font-['Manrope'] text-base leading-[1.9] text-muted">
+            <p className="mt-6 font-['Manrope'] text-base leading-[1.7] text-muted">
               {isEnglish
                 ? "Based in Benin, I design and build mobile apps end-to-end — from the first Figma frame to production — along with their Laravel API and Vue 3 admin panel. What sets me apart: I handle design, the app and the backend, so nothing is lost between the mockup and the final product."
                 : "Basé au Bénin, je conçois et développe des applications mobiles de bout en bout — de la première maquette Figma à la mise en production — avec leur API Laravel et leur back-office Vue 3. Ce qui me différencie : je prends en charge le design, l'application et le backend, sans rien perdre en chemin."}
@@ -140,7 +138,7 @@ export default function AboutSection() {
                   <p className="font-['Sora'] text-sm font-semibold leading-5 text-fg">
                     {isEnglish ? "Design → Code, solo" : "Design → Code, en solo"}
                   </p>
-                  <p className="font-['Manrope'] text-[11px] text-subtle">
+                  <p className="font-['Manrope'] text-xs text-subtle">
                     {isEnglish ? "One person, full product ownership" : "Un seul interlocuteur, tout le produit"}
                   </p>
                 </div>
@@ -148,22 +146,8 @@ export default function AboutSection() {
             </div>
           </FadeInView>
 
-          {/* Tech stack */}
-          <FadeInView delay={0.38}>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-line bg-surface px-3.5 py-1.5 font-['JetBrains_Mono'] text-[11px] tracking-wide text-fg-soft transition-colors hover:border-blue-300 hover:bg-accent/10 hover:text-accent"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </FadeInView>
-
           {/* CTA — toujours en dernier */}
-          <FadeInView delay={0.46}>
+          <FadeInView delay={0.38}>
             <a
               href="#contact"
               className="mt-8 inline-flex w-fit items-center gap-2.5 rounded-full bg-blue-600 px-6 py-3.5 font-['Sora'] text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-500 hover:shadow-[0_0_24px_rgba(37,99,235,0.4)]"

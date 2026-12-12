@@ -49,16 +49,16 @@ export default function HeroSection() {
         className="pointer-events-none absolute right-[-10%] top-[8%] h-[640px] w-[760px] max-w-[120vw] rounded-full bg-[radial-gradient(closest-side,rgba(59,130,246,0.30),transparent)] blur-[30px] [.light_&]:opacity-60"
       />
 
-      <div className="relative mx-auto grid max-w-[1280px] items-center gap-14 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:gap-10">
+      <div className="relative mx-auto grid max-w-[1280px] items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-10">
         {/* ── Le message ── */}
         <div className="max-w-[36rem]">
           <motion.h1
             {...enter(0.05)}
-            className="font-['Sora'] text-[2.6rem] font-bold leading-[1.04] tracking-[-0.035em] text-fg sm:text-6xl xl:text-[4rem]"
+            className="font-['Sora'] text-[2.6rem] font-bold leading-[1.04] tracking-[-0.035em] text-fg sm:text-5xl lg:text-[3.25rem] xl:text-[4rem]"
           >
             {isEnglish
-              ? "Apps and websites your customers actually want to use."
-              : "Des applications et des sites que vos clients ont envie d'utiliser."}
+              ? "I turn ideas into mobile apps people love to use."
+              : "Je transforme vos idées en applications mobiles utiles."}
           </motion.h1>
 
           <motion.p
@@ -66,11 +66,11 @@ export default function HeroSection() {
             className="mt-6 max-w-[32rem] font-['Manrope'] text-lg leading-[1.65] text-muted"
           >
             {isEnglish
-              ? "I'm Amadou, a web and mobile developer in Cotonou. I design your product in Figma, build it and put it online: one person from the first screen to launch."
-              : "Je suis Amadou, développeur web et mobile à Cotonou. Je conçois votre produit sur Figma, je le développe et je le mets en ligne : un seul interlocuteur, du premier écran à la publication."}
+              ? "I'm Amadou, a mobile developer in Cotonou. I shape the experience in Figma, build the Flutter app and connect its API—from the first user flow to a tested release. React Native when it fits."
+              : "Je suis Amadou, développeur mobile à Cotonou. Je conçois l'expérience sur Figma, développe l'application en Flutter et l'intègre à son API, du premier parcours utilisateur à une version testée. React Native lorsque le projet s'y prête."}
           </motion.p>
 
-          <motion.div {...enter(0.25)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <motion.div {...enter(0.25)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={whatsappLink(isEnglish)}
               target="_blank"
@@ -88,13 +88,10 @@ export default function HeroSection() {
             </a>
           </motion.div>
 
-          {/* Des preuves réelles : un client, une app publiée */}
+          {/* Preuve vérifiable : une application Flutter publiée */}
           <motion.div {...enter(0.32)} className="mt-9 max-w-[32rem] border-l-2 border-accent/60 pl-4">
-            <blockquote className="font-['Manrope'] text-[15px] leading-relaxed text-fg-soft">
-              « Working with Amadou was the easiest part of launching my app. »
-            </blockquote>
-            <p className="mt-1.5 font-['Manrope'] text-sm text-subtle">
-              Omar Faruk, client
+            <p className="font-['Manrope'] text-[15px] leading-relaxed text-fg-soft">
+              {isEnglish ? "Flutter interface development for MyMonto, a published app." : "Interface Flutter développée pour MyMonto, une application publiée."}
             </p>
             <a
               href="https://play.google.com/store/apps/details?id=com.cositbenin2021.my_monto_mobile_garage&hl=fr"
@@ -109,8 +106,8 @@ export default function HeroSection() {
                 <path fill="#EA4335" d="M4.6 22.1c-.3.2-.7.2-1 .1L13.4 12l3.4 3.4z" />
               </svg>
               {isEnglish
-                ? "I built the Flutter interface of MyMonto, live on Google Play"
-                : "J'ai développé l'interface Flutter de MyMonto, disponible sur Google Play"}
+                ? "See MyMonto on Google Play"
+                : "Voir MyMonto sur Google Play"}
             </a>
           </motion.div>
 
@@ -154,33 +151,31 @@ export default function HeroSection() {
             className="origin-bottom-left"
           >
             <Link
-              href="/realisations/autovista-motors"
+              href="/realisations/mymonto"
               className="group block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
-              aria-label={isEnglish ? "View the AutoVista Motors project" : "Voir le projet AutoVista Motors"}
+              aria-label={isEnglish ? "View the MyMonto Flutter app project" : "Voir le projet de l'application Flutter MyMonto"}
             >
               <div className="overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:-translate-y-1">
-                <div className="flex items-center gap-2 border-b border-line bg-surface-2 px-4 py-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                  <span className="ml-3 truncate rounded-md bg-bg/60 px-3 py-1 font-['Manrope'] text-[11px] text-subtle">
-                    autovista-motors.vercel.app
+                <div className="flex items-center justify-between gap-2 border-b border-line bg-surface-2 px-4 py-2.5">
+                  <span className="font-['Sora'] text-xs font-semibold tracking-wide text-fg">MYMONTO GARAGE</span>
+                  <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-accent-hi">
+                    Flutter · Android
                   </span>
                 </div>
-                <div className="relative aspect-[1440/900]">
+                <div className="relative aspect-[834/390] bg-white">
                   <Image
-                    src="/screens/content/autovista-1.jpg"
-                    alt={isEnglish ? "AutoVista Motors home page, a car dealership website" : "Accueil d'AutoVista Motors, un site de concession automobile"}
+                    src="/screens/content/mymonto-1.png"
+                    alt={isEnglish ? "Four MyMonto Garage app screens for vehicle repair tracking" : "Quatre écrans de l'application MyMonto Garage pour le suivi des réparations automobiles"}
                     fill
                     priority
                     sizes="(max-width: 1279px) 92vw, 680px"
-                    className="object-cover object-top"
+                    className="object-contain"
                   />
                 </div>
               </div>
               <p className="mt-3 pl-1 pr-[34%] font-['Manrope'] text-sm text-muted xl:pr-[24%]">
-                <span className="font-semibold text-fg">AutoVista Motors</span>{" "}
-                {isEnglish ? "— car dealership website" : "— site de concession automobile"}
+                <span className="font-semibold text-fg">MyMonto Garage</span>{" "}
+                {isEnglish ? "— Flutter app · live on Google Play" : "— application Flutter · sur Google Play"}
               </p>
             </Link>
           </motion.div>
