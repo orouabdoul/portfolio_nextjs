@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { usePathname } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
 import { LanguageFlag } from "@/components/Flags";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -138,7 +139,7 @@ export default function FooterSection() {
               {socialLinks.map(({ icon, label, href }) => (
                 <li key={label}>
                   <a
-                    href={href}
+                    href={label === "WhatsApp" ? whatsappLink("footer", isEnglish) : href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2.5 text-muted transition-colors hover:text-fg"

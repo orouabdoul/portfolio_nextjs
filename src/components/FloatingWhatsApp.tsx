@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { whatsappLink } from "@/lib/whatsapp";
 
-const WHATSAPP_NUMBER = "2290159000892";
 
 /**
  * Bouton WhatsApp toujours à portée de main.
@@ -26,11 +26,7 @@ export default function FloatingWhatsApp() {
     };
   }, []);
 
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    isEnglish
-      ? "Hello Amadou, I saw your portfolio. I have a project: "
-      : "Bonjour Amadou, j'ai vu votre portfolio. J'ai un projet : ",
-  )}`;
+  const href = whatsappLink("bouton-flottant", isEnglish);
   const label = isEnglish ? "Chat on WhatsApp" : "Écrire sur WhatsApp";
 
   return (

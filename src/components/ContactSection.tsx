@@ -4,8 +4,8 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/LanguageProvider";
 import { CONTACT_EMAIL, type ContactBrief } from "@/lib/contact";
+import { whatsappLink } from "@/lib/whatsapp";
 
-const WHATSAPP_NUMBER = "2290159000892";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const EMPTY_BRIEF: ContactBrief = {
@@ -161,7 +161,7 @@ export default function ContactSection() {
               {CONTACT_EMAIL}
             </a>
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={whatsappLink("contact", isEnglish)}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 font-['Manrope'] text-sm text-muted transition-colors hover:text-fg"

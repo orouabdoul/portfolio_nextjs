@@ -4,16 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-
-const WHATSAPP_NUMBER = "2290159000892";
-
-/** Lien WhatsApp avec un premier message déjà écrit : le visiteur n'a plus qu'à décrire son projet. */
-const whatsappLink = (english: boolean) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    english
-      ? "Hello Amadou, I saw your portfolio. I have a project: "
-      : "Bonjour Amadou, j'ai vu votre portfolio. J'ai un projet : ",
-  )}`;
+import { whatsappLink } from "@/lib/whatsapp";
 
 const WhatsAppIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -72,7 +63,7 @@ export default function HeroSection() {
 
           <motion.div {...enter(0.25)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href={whatsappLink(isEnglish)}
+              href={whatsappLink("hero", isEnglish)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-4 font-['Sora'] text-[15px] font-semibold text-white shadow-[0_14px_34px_-14px_rgba(37,99,235,0.9)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"

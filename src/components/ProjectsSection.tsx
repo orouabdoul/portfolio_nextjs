@@ -68,7 +68,7 @@ export default function ProjectsSection() {
     [activeFilter],
   );
 
-  const INITIAL_VISIBLE = 4;
+  const INITIAL_VISIBLE = 6;
   const visible = showAll ? filtered : filtered.slice(0, INITIAL_VISIBLE);
   const hasMore = filtered.length > INITIAL_VISIBLE && !showAll;
 
@@ -249,6 +249,13 @@ export default function ProjectsSection() {
                         </span>
                       ))}
                     </div>
+
+                    <span className="mt-5 inline-flex items-center gap-1.5 font-['Sora'] text-sm font-semibold text-accent-hi transition-colors group-hover:text-blue-500">
+                      {locale === "en" ? "View the project" : "Voir le projet"}
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                        <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
                   </div>
                 </Link>
               </motion.div>
